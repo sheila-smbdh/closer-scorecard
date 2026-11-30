@@ -11,16 +11,15 @@ import { targetsFor, closerTargets, checkTargets, dailyCurve, paceStatus, nextMo
 // Activity arrays: [booked calls, live calls, offers, closes, revenue generated, cash collected]
 const CALLS = 0, LIVE = 1, CLOSES = 3, REV = 4, CASH = 5;
 
-// green: hit, yellow: 75%+ of target, red: below, blue: tracked with no target
+// green: hit, red: below target, blue: tracked with no target. No yellow band on the tiles.
 export function status(value, target) {
   if (target == null || value == null) return 'track';
   if (value >= target) return 'hit';
-  if (value >= 0.75 * target) return 'almost';
   return 'missed';
 }
 
 // Tracker pace.status -> tile color
-const TRACKER_STATUS = { ahead: 'hit', on_pace: 'hit', slightly_behind: 'almost', behind: 'missed' };
+const TRACKER_STATUS = { ahead: 'hit', on_pace: 'hit', slightly_behind: 'missed', behind: 'missed' };
 // The 2M tracker's pace words (pace_label / week pills), used for the badge and the Pacing tile
 export const PACE_LABEL = { ahead: 'Ahead of pace', on_pace: 'On pace', slightly_behind: 'Slightly behind', behind: 'Behind pace' };
 

@@ -69,7 +69,7 @@ Everything about closes is anchored on the month's closes target = month cash ta
 | Average revenue | Revenue generated ÷ closes (Close 1), month to date | $17,500 (pass/fail) | `Inputs` |
 | Weekly Scorecard | Cash target: month target × the goal curve at the week's end, minus cash banked before the week (so a finished week is hit only if the closer is back on the pace line, and the first unfinished week carries any deficit); weeks after that get their plain slice of the curve. Closes: the same with the closes target (curve × closes target, rounded). Slots: 35. Actuals: cash from `daily_cash`, closes from `daily_closes`, slots = average of that week's Messi posts; next 7 days = the edition-day post | – | Closer-facing targets file; Sales Tracker `Inputs` column J (Close 1) per day (`daily_closes`) |
 
-Colors: green hit, yellow 75%+ of target, red below, blue tracked with no target.
+Colors: green hit, red below target, blue tracked with no target. No yellow: a tile is either green or red (Pacing: ahead / on pace green, slightly behind / behind red).
 Revenue generated is contract value booked at close; cash collected is money actually received (installments included). They are never mixed.
 
 ## Known data issues (found while building the samples)
