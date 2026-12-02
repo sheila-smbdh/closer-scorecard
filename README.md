@@ -2,7 +2,7 @@
 
 Month-to-date scorecard image for each closer.
 
-**Friday pipeline report (live):** every Friday 11:30am ET, one image of all 13 closers by pod to #sales-strategy. See `docs/PIPELINE_ROUTINE.md`; build with `node src/pipeline-report.mjs data/pipeline-<date>.json out`. All sources are read-only.
+**Friday pipeline report (live):** every Friday 11:30am ET, one image of all the closers by pod to #sales-strategy. See `docs/PIPELINE_ROUTINE.md`; build with `node src/pipeline-report.mjs data/pipeline-<date>.json out`. All sources are read-only.
 
 - **1st of the month, 6:20am ET**: the whole previous month, every closer's card in a thread under one "<Month> closer scorecards are in @Jay" message in #sales-reports, for Jay's 1:1s. On a Monday or Wednesday 1st only this goes out (no DMs).
 - **Monday 6:20am ET**: month to date through Sunday, by DM (first DMs Mon Nov 9, 2026).
@@ -12,7 +12,7 @@ Month-to-date scorecard image for each closer.
 
 Start with `docs/HANDOFF.md` for decisions and next steps.
 
-Status: **final card, routine paused.** The Monday and Wednesday routine (`docs/ROUTINE.md`) is set up but paused until sending starts in November. Oliver and Tyler get cards from November.
+Status: **final card, routine paused.** The Monday and Wednesday routine (`docs/ROUTINE.md`) is set up but paused until sending starts in November. Tyler gets cards from November. Oliver English left the company (Sheila, Dec 2, 2026): no cards.
 
 ## Build the samples
 
@@ -24,9 +24,9 @@ node src/build.mjs data/sample-2026-10-19.json out monday Owen   # one closer
 
 `src/build.mjs` reads a data snapshot (`data/sample-2026-10-19.json`), computes metrics (`src/metrics.mjs`) and the closes and weekly targets (`src/plan.mjs`), renders HTML (`src/render.mjs`) and screenshots each card with Playwright.
 
-## Roster (13)
+## Roster (12)
 
-Owen Henderson, Adam Larkins, Jordan Zadrozny (JZ), VeJohn C Heinemann, Nick Vaughan, Omar Kaddoura, Harry Whyte, Solomon House, Kevin Manuel, Oliver English (new hire), Tyler Johnson (new hire), Yobani Mendoza and Quinn Donelan (setters promoted to closer; cards from November).
+Owen Henderson, Adam Larkins, Jordan Zadrozny (JZ), VeJohn C Heinemann, Nick Vaughan, Omar Kaddoura, Harry Whyte, Solomon House, Kevin Manuel, Tyler Johnson (new hire), Yobani Mendoza and Quinn Donelan (setters promoted to closer; cards from November).
 Not carded: Jay DeCristofaro (manages closers). Dave Martin is a setter on track for promotion: add him when promoted.
 
 ## Layout
@@ -55,7 +55,7 @@ Everything about closes is anchored on the month's closes target = month cash ta
 
 - `weeks`: each week's share of the month, one per week of the Weekly Scorecard (weeks end on Sunday; see above), adding up to 1. November 2026 has 5 Sun-Sat weeks: Nov 1-7, 8-14, 15-21, 22-28, 29-30. December 2026 has 5: Dec 1-6, 7-13, 14-20, 21-27, 28-31. Each week's share is spread evenly over its days for goal to date.
 - `closers[key].cash`: month goal; `closes` is optional (default cash ÷ $17,500).
-- A closer with no goal in the file gets no card that month (the build skips them and flags it). December 2026 (`data/targets/2026-12.json`, $2.95M): no goal for Oliver; Tyler $200K (added Dec 2, Sheila); Sheila's split came on Sun-Sat weeks and was converted onto the Sunday-ending weeks (see the file's note).
+- A closer with no goal in the file gets no card that month (the build skips them and flags it). December 2026 (`data/targets/2026-12.json`, $2.95M): Tyler $200K (added Dec 2, Sheila); Sheila's split came on Sun-Sat weeks and was converted onto the Sunday-ending weeks (see the file's note).
 - `data/targets/2026-10.json` is a sample built from the tracker so the October samples render.
 
 ## Metrics
@@ -74,7 +74,7 @@ Revenue generated is contract value booked at close; cash collected is money act
 
 ## Known data issues (found while building the samples)
 
-- **Oliver and Tyler** are "not a discovery host" in Calendly yet, so their slot tiles stay empty until they are. They had no closer-facing October goal; their November goals are in `data/targets/2026-11.json`.
+- **Tyler** was "not a discovery host" in Calendly at first, so his slot tiles stayed empty until he was. He had no closer-facing October goal; his November goal is in `data/targets/2026-11.json`.
 - `daily_closes` has to be pulled from the Sales Tracker `Inputs` tab (column J by date); the tracker read API's `closes_mtd` ignores `through`. `daily_rev` (column V by date) lets a Monday card that ends before the pull's last day (November 2026: Saturday) cut average revenue there; without it, average revenue is left blank and flagged when someone closed on the days left out.
 - Card window (`cardEdition` in `src/metrics.mjs`): Monday and 1st-of-month cards end at the last finished week of the Weekly Scorecard, so cash, closes, live calls, average revenue, slots, goal to date and the title date all line up with the week rows, and the management view uses the same window. From December 2026 that is the Sunday the data runs through; in November 2026 it is the Saturday before.
 - Messi's Calendly counts are a rolling next-7-days view, starting Oct 9, 2026; slots before that day cannot be reconstructed.

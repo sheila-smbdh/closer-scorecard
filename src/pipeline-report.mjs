@@ -27,7 +27,7 @@ export const PODS = [
   { title: "Owen's pod", note: 'Owen and his trainees', keys: ['Owen', 'JZ', 'Adam', 'VeJohn'] },
   { title: "Jay's pod: fully ramped", note: "Jay's trainees", keys: ['Nick', 'Harry', 'Omar'] },
   { title: "Jay's pod: newly ramped", note: 'Month 4', keys: ['Kevin', 'Solomon'] },
-  { title: 'Ramping', note: 'Not fully ramped yet', keys: ['Tyler', 'Oliver'] },
+  { title: 'Ramping', note: 'Not fully ramped yet', keys: ['Tyler'] },
 ];
 export const KPI = { hc: 0.8, sv: 0.5 };
 const CAT_LABEL = { hc: 'High Confidence', sv: 'Soft Verbal / Reengaged', working: 'Working', unknown: 'not recorded' };
