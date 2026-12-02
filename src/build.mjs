@@ -20,7 +20,7 @@ fs.mkdirSync(outDir, { recursive: true });
 
 const all = data.closers.map((c) => closerMetrics(data, c, edition));
 withTeam(all);
-// No card for a closer with no goal in the month the card covers (Tyler and Oliver in December 2026,
+// No card for a closer with no goal in the month the card covers (Oliver in December 2026,
 // Sheila, Nov 27). On the 1st a closer with a goal for the new month still gets the final card for the
 // month just ended (Oliver and Tyler on Nov 1), and one with a goal for the month just ended still gets
 // it even without a new-month goal (Tyler and Oliver's November cards on Dec 1).
