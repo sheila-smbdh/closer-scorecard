@@ -1,6 +1,6 @@
 {
  "month": "2026-12",
- "_note": "Closer-facing targets from Sheila, Nov 27 ($2.75M team). Her Closer pace split was given on Sun-Sat weeks (Dec 1-12 25%, 13-19 16.3%, 20-26 18.1%, 27-31 40.5%); converted onto the card's Sunday-ending weeks (Dec 1-6, 7-13, 14-20, 21-27, 28-31) by spreading each of her weeks evenly over its days and scaling to 100% (her shares added up to 99.9%). Oliver English left the company (Sheila, Dec 2): no cards. Tyler: $200K (Sheila, Dec 2), team total $2.95M.",
+ "_note": "Closer-facing targets from Sheila, Nov 27 ($2.75M team). Her Closer pace split was given on Sun-Sat weeks (Dec 1-12 25%, 13-19 16.3%, 20-26 18.1%, 27-31 40.5%); converted onto the card's Sunday-ending weeks (Dec 1-6, 7-13, 14-20, 21-27, 28-31) by spreading each of her weeks evenly over its days and scaling to 100% (her shares added up to 99.9%). Oliver English left the company (Sheila, Dec 2): no cards. Tyler: $200K (Sheila, Dec 2), team total $2.95M. Yobani and Quinn: $150K each, up from $100K, now fully closers (Sheila, Dec 3), team total $3.05M; takes effect from the Monday Dec 7 card.",
  "weeks": [
   0.1251,
   0.1484,
@@ -37,10 +37,10 @@
    "cash": 215000
   },
   "Yobani": {
-   "cash": 100000
+   "cash": 150000
   },
   "Quinn": {
-   "cash": 100000
+   "cash": 150000
   },
   "Tyler": {
    "cash": 200000
