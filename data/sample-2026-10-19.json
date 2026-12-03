@@ -138,14 +138,14 @@
    "name": "Yobani Mendoza",
    "short": "Yobani",
    "slack": "U0ARSKKNE1J",
-   "new_hire": true
+   "new_hire": false
   },
   {
    "key": "Quinn",
    "name": "Quinn Donelan",
    "short": "Quinn",
    "slack": "U0AR7J4RX9D",
-   "new_hire": true
+   "new_hire": false
   }
  ],
  "activity": {
