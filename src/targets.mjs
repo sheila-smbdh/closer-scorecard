@@ -11,7 +11,8 @@
 //     "weeks": [0.12, 0.18, 0.2, 0.25, 0.25],        // share of the month per week (Mon-Sun weeks from
 //                                                     // Dec 2026, see monthWeeks below), must add up to 1;
 //                                                     // with `daily`, read off it at each week's last day
-//     "closers": { "Owen": { "cash": 450000, "closes": 26 }, ... } }   // closes optional: cash ÷ $17,500
+//     "closers": { "Owen": { "cash": 450000, "closes": 26 }, ... } }   // closes: the tracker's closes_goal
+//                                                     // (from Dec 4, 2026); without it cash ÷ $17,500
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -113,6 +114,32 @@ export function dailyCurve(t, month) {
     acc += share;
   });
   return curve;
+}
+
+// The 2M tracker's split of whole closes over weeks (largestRemainder in its src/lib/scorecard/closerCurve.ts):
+// floor each week's share of the total, then hand the leftover closes to the largest remainders (earlier
+// week on a tie), so the weeks add up exactly to the month's closes target
+export function largestRemainder(total, shares) {
+  const t = Math.max(0, Math.round(total));
+  const sum = shares.reduce((a, b) => a + Math.max(0, b), 0);
+  if (sum <= 0 || !shares.length) return shares.map(() => 0);
+  const raw = shares.map((s) => (Math.max(0, s) / sum) * t);
+  const base = raw.map(Math.floor);
+  let left = t - base.reduce((a, b) => a + b, 0);
+  const order = raw.map((r, i) => ({ i, rem: r - Math.floor(r) })).sort((a, b) => b.rem - a.rem || a.i - b.i);
+  for (const { i } of order) { if (left <= 0) break; base[i] += 1; left -= 1; }
+  return base;
+}
+
+// Closes target per card week (the tracker's method on the card's weeks), and the running total at each
+// week's end: closesByWeekEnd(t, closes)(day) for a day that ends a week (0 before the month)
+export function closesByWeekEnd(t, month, closes) {
+  const [y, m] = month.split('-').map(Number);
+  const weeks = monthWeeks(y, m - 1, daysIn(month));
+  const per = largestRemainder(closes, t.weeks ?? []);
+  const cum = new Map([[0, 0]]);
+  weeks.reduce((acc, w, i) => { cum.set(w.end, acc + (per[i] ?? 0)); return acc + (per[i] ?? 0); }, 0);
+  return { per, at: (d) => cum.get(d) ?? null };
 }
 
 // One closer's month targets, or null when the file has none for them

@@ -1,4 +1,4 @@
-// Usage: node src/sync-targets.mjs <data.json> <YYYY-MM> <curve.json>
+// Usage: node src/sync-targets.mjs <data.json> <YYYY-MM> <curve.json> <plan.json>
 // From December 2026 (Sheila, Dec 4, 2026; approved by Jay) each closer's month cash goal is the one
 // published in the 2M pace tracker (`month_target` from /api/read/closers?month=<YYYY-MM>), not a number
 // Sheila hands over. This writes those goals into data/targets/<YYYY-MM>.json (`closers[key].cash`) for
@@ -12,6 +12,12 @@
 // curve day by day (`daily`) and each card week's share read off it (`weeks`, Sunday-ending weeks, which
 // differ from the tracker's Sun-Sat weeks). Without curve.json the file keeps its existing split and the
 // run prints a warning.
+//
+// Closes targets follow the tracker's method too (Sheila, Dec 4, 2026): plan.json is the tracker's
+// closer_plan rows for the month (same project, one more read-only curl), and each closer's `closes` is its
+// `closes_goal` (month goal ÷ the tracker's average cash per close, rounded up). The card splits it over
+// its weeks by largest remainder on the weekly shares, as the tracker does (src/targets.mjs).
+// Live calls targets do NOT come from the tracker (Sheila: 15 a week, 12 in the last week; src/metrics.mjs).
 // Closers the tracker tracks but the roster leaves out (Justin Wood in December 2026) are not written,
 // so they get no card. A roster closer with no tracker target is removed from the file (no card that
 // month) and listed. Prints one line per change so the run can flag it.
@@ -22,9 +28,9 @@ import { fileURLToPath } from 'node:url';
 
 import { monthWeeks, daysIn } from './targets.mjs';
 
-const [dataPath, month, curvePath] = process.argv.slice(2);
+const [dataPath, month, curvePath, planPath] = process.argv.slice(2);
 if (!dataPath || !/^\d{4}-\d{2}$/.test(month ?? '')) {
-  console.error('usage: node src/sync-targets.mjs <data.json> <YYYY-MM> <curve.json>');
+  console.error('usage: node src/sync-targets.mjs <data.json> <YYYY-MM> <curve.json> <plan.json>');
   process.exit(1);
 }
 const token = process.env.TRACKER_READ_TOKEN;
@@ -51,7 +57,15 @@ const file = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data
 const t = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { month, weeks: [], closers: {} };
 const rows = body.data.closers;
 
-const changes = [], missing = [], notHandSet = [];
+// The tracker's closes targets, by rep_id
+let planRows = null;
+if (planPath) {
+  planRows = JSON.parse(fs.readFileSync(planPath, 'utf8'));
+  if (!Array.isArray(planRows)) { console.error(`plan file is not a list of rows: ${JSON.stringify(planRows).slice(0, 300)}`); process.exit(1); }
+}
+const closesByRep = new Map((planRows ?? []).map((p) => [p.rep_id, p]));
+
+const changes = [], missing = [], notHandSet = [], noCloses = [];
 const used = new Set();
 const closers = {};
 for (const c of roster) {
@@ -61,8 +75,20 @@ for (const c of roster) {
   const old = t.closers?.[c.key]?.cash ?? null;
   if (!cash) { if (old) changes.push(`${c.key}: $${old.toLocaleString()} -> no tracker target (no card)`); missing.push(c.key); continue; }
   if (r.target_source !== 'hand_set') notHandSet.push(`${c.key} (${r.target_source})`);
-  closers[c.key] = { ...(t.closers?.[c.key] ?? {}), cash };
+  const p = closesByRep.get(r.rep_id);
+  // The plan rows can trail the read API by an hour; if the goals differ, apply the tracker's formula to the
+  // card's goal instead of taking a closes target made for another goal
+  const avg = Number(p?.avg_cash_per_close);
+  let closes = p?.closes_goal != null ? Number(p.closes_goal) : null;
+  if (closes == null) noCloses.push(c.key);
+  else if (Number(p.month_goal) !== cash && avg > 0) {
+    closes = Math.ceil(cash / avg);
+    changes.push(`${c.key}: tracker plan goal $${Number(p.month_goal).toLocaleString()} differs from month_target $${cash.toLocaleString()}; closes = ceil(goal / $${avg.toLocaleString()})`);
+  }
+  const oldCloses = t.closers?.[c.key]?.closes ?? null;
+  closers[c.key] = { cash, ...(closes != null ? { closes } : {}) };
   if (old !== cash) changes.push(`${c.key}: ${old ? `$${old.toLocaleString()}` : 'none'} -> $${cash.toLocaleString()}`);
+  if (closes != null && oldCloses !== closes) changes.push(`${c.key} closes target: ${oldCloses ?? 'cash ÷ $17,500'} -> ${closes}`);
 }
 const offRoster = rows.filter((r) => !used.has(r.rep_id) && r.month_target).map((r) => `${r.name} $${r.month_target.toLocaleString()}`);
 
@@ -97,6 +123,10 @@ if (curvePath) {
   }
 } else curveNotes.push('no curve file given: weekly split NOT synced from the tracker, kept the file\'s');
 
+if (planRows) {
+  const avg = planRows.find((p) => p.avg_cash_per_close != null)?.avg_cash_per_close;
+  t.closes_source = { from: "2M pace tracker closes_goal (Call Reviewer Supabase closer_plan): month goal ÷ avg cash per close, rounded up", month, ...(avg != null ? { avg_cash_per_close: Number(avg) } : {}), synced_at: new Date().toISOString() };
+}
 t.cash_source = { from: '2M pace tracker /api/read/closers month_target', month, data_pulled_at: body.data_pulled_at, synced_at: new Date().toISOString() };
 fs.mkdirSync(path.dirname(file), { recursive: true });
 fs.writeFileSync(file, JSON.stringify(t, null, 1) + '\n');
@@ -108,4 +138,6 @@ if (missing.length) console.log(`  no tracker target, no card: ${missing.join(',
 if (notHandSet.length) console.log(`  not hand-set in the tracker: ${notHandSet.join(', ')}`);
 if (offRoster.length) console.log(`  in the tracker but not carded: ${offRoster.join(', ')}`);
 for (const line of curveNotes) console.log(`  ${line}`);
+if (!planPath) console.log('  no plan file given: closes targets NOT synced from the tracker (cash ÷ $17,500)');
+else if (noCloses.length) console.log(`  no tracker closes target, using cash ÷ $17,500: ${noCloses.join(', ')}`);
 if (!t.weeks?.length) console.log(`  no weekly split in data/targets/${month}.json: cards cannot go out until the tracker has a Closer pace for ${month}`);

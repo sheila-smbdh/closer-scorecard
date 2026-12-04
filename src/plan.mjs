@@ -1,13 +1,13 @@
 // Numbers for the card beyond src/metrics.mjs: closes vs the month's closes target and the Weekly
-// Scorecard table. Targets and the month curve come from Sheila's closer-facing targets file
-// (src/targets.mjs), not the 2M tracker. Weeks come from monthWeeks in
+// Scorecard table. Targets and the month curve come from the closer-facing targets file (src/targets.mjs),
+// synced from the 2M tracker from Dec 4, 2026 (goals, Closer pace, closes targets). Weeks come from monthWeeks in
 // src/targets.mjs: from Dec 2026 they end on Sunday like the Monday card; until then Sun-Sat. Targets carry misses forward like
 // the tracker's week cards: a week's target is the goal curve at the week's end minus what was banked
 // before the week started, so a finished week is hit only if the closer is back on the pace line by its
 // end. The first unfinished week carries any deficit; weeks after it show their plain slice of the curve.
 
 import { TARGETS, trackerFor } from './metrics.mjs';
-import { targetsFor, closerTargets, checkTargets, dailyCurve, nextMonthKey, daysIn, monthWeeks } from './targets.mjs';
+import { targetsFor, closerTargets, checkTargets, dailyCurve, nextMonthKey, daysIn, monthWeeks, closesByWeekEnd } from './targets.mjs';
 
 export { monthWeeks };
 
@@ -31,14 +31,14 @@ export function plan(data, m) {
   const nk = tr && nextMonthKey(tr.through.slice(0, 7));
   const nf = nk ? targetsFor(data, nk) : null, nt = closerTargets(nf, m.closer.key);
   if (m.edition === 'monthly' && nt && !checkTargets(nf, nk).length) {
-    const g = dailyCurve(nf, nk), at = (d) => (d > 0 ? g[d - 1] : 0);
+    const nCloses = closesByWeekEnd(nf, nk, nt.closes).per;
     const [ny, nm] = nk.split('-').map(Number);
     out.next = {
       month: nk, cash: nt.cash, closes: nt.closes,
       weeks: monthWeeks(ny, nm - 1, daysIn(nk)).map((w, i) => ({
         ...w, share: nf.weeks[i],
         cash: nt.cash * nf.weeks[i],
-        closes: Math.round(nt.closes * at(w.end)) - Math.round(nt.closes * at(w.start - 1)),
+        closes: nCloses[i],
         slots: SLOTS_TARGET,
       })),
     };
@@ -48,6 +48,11 @@ export function plan(data, m) {
   const [year, mo] = tr.through.split('-').map(Number);
   const through = day(m.ed.through_key);
   const curveAt = (d) => (d > 0 ? goal[d - 1] : 0);
+  // Closes targets: the tracker's method (Sheila, Dec 4, 2026), whole closes per week by largest remainder
+  // on the weekly shares, adding up exactly to the month's closes target; the line is their running total
+  // (months synced from the tracker only; November 2026 and earlier keep the rounded curve they were sent with)
+  const tf = targetsFor(data, c.targetsMonth);
+  const closesCum = tf?.closes_source ? closesByWeekEnd(tf, c.targetsMonth, target).at : () => null;
   const cashAt = (d) => (d > 0 ? c.chart.daily[Math.min(d, through) - 1] ?? 0 : 0);
   const dailyCloses = data.daily_closes?.[m.closer.key] ?? {};
   const closesIn = (from, to) => Object.entries(dailyCloses)
@@ -66,7 +71,7 @@ export function plan(data, m) {
     // The first unfinished week is this week, even when the card ends on the day before it starts (a Nov
     // 2026 Monday card ends Saturday; its Week 2 starts Sunday): it gets the highlight and "so far" numbers
     const phase = w.end <= through ? 'done' : !carried ? 'now' : 'next';
-    const cashLine = (d) => c.monthTarget * curveAt(d), closesLine = (d) => Math.round(target * curveAt(d));
+    const cashLine = (d) => c.monthTarget * curveAt(d), closesLine = (d) => closesCum(d) ?? Math.round(target * curveAt(d));
     // Finished weeks and the first unfinished one start from what was actually banked; later weeks
     // start from the pace line
     const fromActual = phase === 'done' || !carried;

@@ -10,47 +10,59 @@
  ],
  "closers": {
   "Owen": {
-   "cash": 425600
+   "cash": 425600,
+   "closes": 25
   },
   "Adam": {
-   "cash": 308000
+   "cash": 308000,
+   "closes": 18
   },
   "JZ": {
-   "cash": 352800
+   "cash": 352800,
+   "closes": 21
   },
   "VeJohn": {
-   "cash": 313600
+   "cash": 313600,
+   "closes": 18
   },
   "Nick": {
-   "cash": 319200
+   "cash": 319200,
+   "closes": 19
   },
   "Omar": {
-   "cash": 319200
+   "cash": 319200,
+   "closes": 19
   },
   "Harry": {
-   "cash": 336000
+   "cash": 336000,
+   "closes": 20
   },
   "Solomon": {
-   "cash": 240800
+   "cash": 240800,
+   "closes": 14
   },
   "Kevin": {
-   "cash": 240800
+   "cash": 240800,
+   "closes": 14
   },
   "Tyler": {
-   "cash": 224000
+   "cash": 224000,
+   "closes": 13
   },
   "Yobani": {
-   "cash": 168000
+   "cash": 168000,
+   "closes": 10
   },
   "Quinn": {
-   "cash": 168000
+   "cash": 168000,
+   "closes": 10
   }
  },
  "cash_source": {
   "from": "2M pace tracker /api/read/closers month_target",
   "month": "2026-12",
   "data_pulled_at": "2026-12-04T15:32:20.980Z",
-  "synced_at": "2026-12-04T15:44:28.653Z"
+  "synced_at": "2026-12-04T15:51:19.353Z"
  },
  "daily": [
   0.017734,
@@ -90,6 +102,12 @@
   "month": "2026-12",
   "closer_shift_pts": 5,
   "latest_row_update": "2026-12-04 03:39:26.239503+00",
-  "synced_at": "2026-12-04T15:44:28.653Z"
+  "synced_at": "2026-12-04T15:51:19.352Z"
+ },
+ "closes_source": {
+  "from": "2M pace tracker closes_goal (Call Reviewer Supabase closer_plan): month goal ÷ avg cash per close, rounded up",
+  "month": "2026-12",
+  "avg_cash_per_close": 17430,
+  "synced_at": "2026-12-04T15:51:19.353Z"
  }
 }
