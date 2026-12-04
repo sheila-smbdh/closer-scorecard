@@ -43,9 +43,9 @@ No pipeline on the card: pipeline is self-reported by closers, so it stays out o
 
 Everything about closes is anchored on the month's closes target = month cash target ÷ $17,500 (Owen: $417K → 24).
 
-## Closer targets (set by Sheila each month)
+## Closer targets
 
-`data/targets/<YYYY-MM>.json` holds the closer-facing numbers; the 2M tracker's targets and curve are management-facing and are not used on the card.
+`data/targets/<YYYY-MM>.json` holds the closer-facing numbers. **From Dec 4, 2026 the cash goals are the ones Sheila publishes in the 2M pace tracker** (approved by Jay): `node src/sync-targets.mjs <snapshot> <YYYY-MM>` writes each roster closer's tracker `month_target` into the file every run. The weekly split (`weeks`) is still Sheila's; the tracker's pace curve stays management-facing and is not used on the card. Closers the tracker tracks but the roster leaves out (Justin Wood, December 2026; cards from January 2027) get no card.
 
 ```json
 { "month": "2026-11",
@@ -55,14 +55,14 @@ Everything about closes is anchored on the month's closes target = month cash ta
 
 - `weeks`: each week's share of the month, one per week of the Weekly Scorecard (weeks end on Sunday; see above), adding up to 1. November 2026 has 5 Sun-Sat weeks: Nov 1-7, 8-14, 15-21, 22-28, 29-30. December 2026 has 5: Dec 1-6, 7-13, 14-20, 21-27, 28-31. Each week's share is spread evenly over its days for goal to date.
 - `closers[key].cash`: month goal; `closes` is optional (default cash ÷ $17,500).
-- A closer with no goal in the file gets no card that month (the build skips them and flags it). December 2026 (`data/targets/2026-12.json`, $3.05M): Tyler $200K (added Dec 2, Sheila); Yobani and Quinn $150K each, up from $100K, now fully closers (Sheila, Dec 3; first card with it is Monday Dec 7); Sheila's split came on Sun-Sat weeks and was converted onto the Sunday-ending weeks (see the file's note).
+- A closer with no goal in the file gets no card that month (the build skips them and flags it). December 2026 (`data/targets/2026-12.json`): from Dec 4 the tracker's goals, $3.416M across the 12 carded closers (Owen $425.6K ... Yobani and Quinn $168K; first card with them is Monday Dec 7), replacing $3.05M; Sheila's split came on Sun-Sat weeks and was converted onto the Sunday-ending weeks (see the file's note).
 - `data/targets/2026-10.json` is a sample built from the tracker so the October samples render.
 
 ## Metrics
 
 | Metric | Definition | Target | Source |
 |---|---|---|---|
-| Pace / Pacing tile | Cash collected MTD vs goal to date = month goal × the closer-facing curve at the last day of the window (each week's share spread evenly over its days). Badge, with the tracker's bands: Ahead of pace (≥ +5%), On pace (≥ −3%), Slightly behind (≥ −10%), Behind pace. Chart: `daily_cumulative_cash` this month and last month (`/api/read/closers`, `?month=<prior>`) | Closer-facing month goal (`data/targets/<YYYY-MM>.json`) | Actual cash: tracker read API (`TRACKER_READ_TOKEN`) via `npm run tracker -- <through>`; goals: Sheila's targets file, never the tracker's (management-facing) targets |
+| Pace / Pacing tile | Cash collected MTD vs goal to date = month goal × the closer-facing curve at the last day of the window (each week's share spread evenly over its days). Badge, with the tracker's bands: Ahead of pace (≥ +5%), On pace (≥ −3%), Slightly behind (≥ −10%), Behind pace. Chart: `daily_cumulative_cash` this month and last month (`/api/read/closers`, `?month=<prior>`) | Closer-facing month goal (`data/targets/<YYYY-MM>.json`) | Actual cash: tracker read API (`TRACKER_READ_TOKEN`) via `npm run tracker -- <through>`; goals: the targets file, whose cash goals are synced from the tracker's `month_target` (`src/sync-targets.mjs`, from Dec 4, 2026) |
 | Closes | Close 1 month to date vs month target ÷ $17,500 | Closes target | Sales Tracker `Inputs` |
 | Average weekly slots | Every Messi post this month (6am ET; 8am before late Oct 2026) (his count starts Oct 9): open discovery start times over the next 7 days + client calls already booked in those 7 days (as Calendly stood at the post), averaged. Shown as booked · open (open = total − booked, so the parts add up to the total) | 35 (booked + open) | Messi in #sales-reports (`messi_slots`) + Calendly (`slots_booked`, via `node src/booked-slots.mjs <snapshot> <calendly-events.json>`) |
 | Live calls | Calls that showed, month to date (EOD reports; Sales Tracker for any day without one) | Team median of fully ramped closers, until a real target is set | EOD Tracker + Sales Tracker `Inputs` |
