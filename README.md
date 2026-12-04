@@ -9,7 +9,7 @@ Month-to-date scorecard image for each closer.
 - **Monday and Wednesday, after the DMs** (from Dec 7, 2026): one message from Sheila in #sales-reports tagging Jay, "All closer scorecards were sent today ...", with every card sent in its thread so leadership sees them. If the run fails, instead one message from Jay in #sales-reports: "@Sheila Today's scorecard run failed." (details go to Sheila by DM).
 - **Wednesday 6:20am ET**: month to date through Tuesday, by DM.
 
-**Management view** (Jay and Sheila only): every closer's numbers on one page, team totals and next month's plan, from the same metrics as the cards. Slots mirror the cards' Weekly Scorecard rows: the last finished week's daily average and the next 7 days from the edition-day post (on the 1st: last week and the month average). Command: `node src/management.mjs data/scorecard-<date>.json out monthly` → `out/monthly-management.png`. Every Monday and Wednesday run that DMs closers also posts `out/<edition>-management.png` to #sales-leadership.
+**Management view** (Jay and Sheila only): every closer's numbers on one page, team totals and next month's plan, from the same metrics as the cards. Slots mirror the cards' Weekly Scorecard rows: the last finished week's daily average and the next 7 days from the edition-day post (on the 1st: last week and the month average). Command: `node src/management.mjs data/scorecard-<date>.json out monthly` → `out/monthly-management.png`. Every Monday and Wednesday run that DMs closers also posts `out/<edition>-management.png` to #sales-leadership, and from Jan 1, 2027 the 1st-of-month run posts `out/monthly-management.png` there too (the month just ended plus next month's plan).
 
 Start with `docs/HANDOFF.md` for decisions and next steps.
 
