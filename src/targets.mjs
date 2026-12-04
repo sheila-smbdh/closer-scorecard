@@ -1,11 +1,16 @@
-// Closer-facing targets, set by Sheila each month in data/targets/<YYYY-MM>.json. These are NOT the 2M
-// tracker's numbers (those are management-facing): the card's month goal, closes target, goal-to-date,
-// pace badge and weekly targets all come from this file. The tracker only supplies actual cash.
+// Closer-facing targets in data/targets/<YYYY-MM>.json: the card's month goal, closes target, goal-to-date,
+// pace badge and weekly targets all come from this file. From Dec 4, 2026 (Sheila) src/sync-targets.mjs
+// fills it from the 2M pace tracker every run: each closer's cash goal is the tracker's `month_target`,
+// and the curve is the tracker's Closer pace (the stretch line Sheila sets with the "Closer pace" slider,
+// `closer_cum_share` in the tracker's closer_goal_curve_daily view), not its realistic pace.
 //
 // File shape:
-//   { "month": "2026-11",
+//   { "month": "2026-12",
+//     "daily": [0.0177, 0.0387, ..., 1],              // optional: cumulative share of the month by the end
+//                                                     // of each day (the tracker's Closer pace), ends at 1
 //     "weeks": [0.12, 0.18, 0.2, 0.25, 0.25],        // share of the month per week (Mon-Sun weeks from
-//                                                     // Dec 2026, see monthWeeks below), must add up to 1
+//                                                     // Dec 2026, see monthWeeks below), must add up to 1;
+//                                                     // with `daily`, read off it at each week's last day
 //     "closers": { "Owen": { "cash": 450000, "closes": 26 }, ... } }   // closes optional: cash ÷ $17,500
 
 import fs from 'node:fs';
@@ -91,11 +96,14 @@ export function checkTargets(t, month) {
   if (t.weeks?.length !== weeks.length) out.push(`${month}: ${t.weeks?.length ?? 0} weekly shares for ${weeks.length} weeks`);
   const sum = (t.weeks ?? []).reduce((a, b) => a + b, 0);
   if (Math.abs(sum - 1) > 0.005) out.push(`${month}: weekly shares add up to ${Math.round(sum * 1000) / 10}%, not 100%`);
+  if (t.daily && t.daily.length !== daysIn(month)) out.push(`${month}: daily curve has ${t.daily.length} days, the month has ${daysIn(month)}`);
   return out;
 }
 
-// Cumulative share of the month by the end of each day: each week's share spread evenly over its days
+// Cumulative share of the month by the end of each day: the tracker's Closer pace day by day when the file
+// has it (`daily`), otherwise each week's share spread evenly over its days
 export function dailyCurve(t, month) {
+  if (t.daily?.length === daysIn(month)) return [...t.daily];
   const [y, m] = month.split('-').map(Number);
   const curve = [];
   let acc = 0;

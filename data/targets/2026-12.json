@@ -1,12 +1,12 @@
 {
  "month": "2026-12",
- "_note": "Cash goals: from Dec 4, 2026 each closer's goal is the one published in the 2M pace tracker (Sheila, Dec 4; approved by Jay), synced by src/sync-targets.mjs: $3.416M across the 12 carded closers (Owen 425.6K, JZ 352.8K, Harry 336K, Omar 319.2K, VeJohn 313.6K, Adam 308K, Nick 319.2K, Kevin 240.8K, Solomon 240.8K, Tyler 224K, Yobani 168K, Quinn 168K), replacing Sheila's Nov 27 to Dec 3 numbers ($3.05M); first card with them is Monday Dec 7. Justin Wood ($84K in the tracker) is a new closer: no cards in December, cards from January 2027. Oliver English left the company (Sheila, Dec 2): no cards. Weekly split: Sheila's Closer pace split was given on Sun-Sat weeks (Dec 1-12 25%, 13-19 16.3%, 20-26 18.1%, 27-31 40.5%); converted onto the card's Sunday-ending weeks (Dec 1-6, 7-13, 14-20, 21-27, 28-31) by spreading each of her weeks evenly over its days and scaling to 100% (her shares added up to 99.9%).",
+ "_note": "Cash goals: from Dec 4, 2026 each closer's goal is the one published in the 2M pace tracker (Sheila, Dec 4; approved by Jay), synced by src/sync-targets.mjs: $3.416M across the 12 carded closers (Owen 425.6K, JZ 352.8K, Harry 336K, Omar 319.2K, VeJohn 313.6K, Adam 308K, Nick 319.2K, Kevin 240.8K, Solomon 240.8K, Tyler 224K, Yobani 168K, Quinn 168K), replacing Sheila's Nov 27 to Dec 3 numbers ($3.05M); first card with them is Monday Dec 7. Justin Wood ($84K in the tracker) is a new closer: no cards in December, cards from January 2027. Oliver English left the company (Sheila, Dec 2): no cards. Weekly split: from Dec 4, 2026 the tracker's Closer pace (Sheila, Dec 4; the stretch line set with the tracker's Closer pace slider, 5 points for December), synced by src/sync-targets.mjs from the Call Reviewer Supabase view closer_goal_curve_daily: `daily` is its cumulative share by day, `weeks` that curve read off at the card's Sunday-ending weeks (Dec 1-6, 7-13, 14-20, 21-27, 28-31). It replaces Sheila's hand-given split (Dec 1-12 25%, 13-19 16.3%, 20-26 18.1%, 27-31 40.5%, converted to 12.5 / 14.8 / 16.6 / 23.6 / 32.4%).",
  "weeks": [
-  0.1251,
-  0.1484,
-  0.1657,
-  0.2364,
-  0.3244
+  0.1092,
+  0.1338,
+  0.1351,
+  0.1727,
+  0.4492
  ],
  "closers": {
   "Owen": {
@@ -49,7 +49,47 @@
  "cash_source": {
   "from": "2M pace tracker /api/read/closers month_target",
   "month": "2026-12",
-  "data_pulled_at": "2026-12-04T03:32:05.405Z",
-  "synced_at": "2026-12-04T03:47:24.456Z"
+  "data_pulled_at": "2026-12-04T15:32:20.980Z",
+  "synced_at": "2026-12-04T15:44:28.653Z"
+ },
+ "daily": [
+  0.017734,
+  0.038736,
+  0.056157,
+  0.077048,
+  0.091831,
+  0.109208,
+  0.126543,
+  0.144156,
+  0.168049,
+  0.186727,
+  0.208418,
+  0.220494,
+  0.24302,
+  0.268616,
+  0.286234,
+  0.30762,
+  0.324398,
+  0.349094,
+  0.362546,
+  0.378153,
+  0.394789,
+  0.419422,
+  0.43779,
+  0.451195,
+  0.473168,
+  0.533283,
+  0.550874,
+  0.588448,
+  0.657502,
+  0.767664,
+  1
+ ],
+ "weeks_source": {
+  "from": "2M pace tracker Closer pace (Call Reviewer Supabase closer_goal_curve_daily.closer_cum_share)",
+  "month": "2026-12",
+  "closer_shift_pts": 5,
+  "latest_row_update": "2026-12-04 03:39:26.239503+00",
+  "synced_at": "2026-12-04T15:44:28.653Z"
  }
 }
