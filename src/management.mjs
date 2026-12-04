@@ -94,7 +94,7 @@ const closerRow = (r) => {
   <td><span class="chip ${band}">${pct(c.paceRatio)} · ${esc(PACE_LABEL[c.pace] ?? '–')}</span></td>
   <td class="num ${m.closes.actual >= c.closesTarget ? 'g' : ''}"><b>${m.closes.actual}</b> <span class="of">/ ${c.closesTarget}</span></td>
   <td class="num">${wh.n ? `${wh.cash}<span class="of">/${wh.n}</span>` : '–'}</td>
-  <td class="num ${m.live.status}">${m.live.value}</td>
+  <td class="num ${m.live.status}">${m.live.value}${m.live.target != null ? ` <span class="of">/ ${m.live.target}</span>` : ''}</td>
   <td class="num ${m.avgRevenue.status}">${K(m.avgRevenue.value)}</td>
   ${lastCell(r)}
   ${nextCell(r)}
@@ -178,7 +178,7 @@ td.lbl{font-weight:700;color:var(--muted);text-transform:uppercase;font-size:12p
 
 <h2>CLOSERS WITH ${art.toUpperCase()} ${esc(data.month.label.toUpperCase())} GOAL · RANKED BY % OF ${final ? 'GOAL' : 'PACE'}</h2>
 <table>
-<tr><th>Closer</th><th>Cash<small>collected / ${final ? 'month goal' : 'goal to date'}</small></th><th>% of ${final ? 'goal' : 'pace'}</th><th>Closes<small>/ month target</small></th><th>Cash weeks hit<small>misses carried forward</small></th><th>Live calls<small>vs median ${team.live}</small></th><th>Avg revenue<small>floor $17.5K</small></th><th>${lastHead}</th><th>${nextHead}</th>${final ? `<th>${esc(nShort)} goal</th>` : ''}</tr>
+<tr><th>Closer</th><th>Cash<small>collected / ${final ? 'month goal' : 'goal to date'}</small></th><th>% of ${final ? 'goal' : 'pace'}</th><th>Closes<small>/ month target</small></th><th>Cash weeks hit<small>misses carried forward</small></th><th>Live calls<small>vs target to date</small></th><th>Avg revenue<small>floor $17.5K</small></th><th>${lastHead}</th><th>${nextHead}</th>${final ? `<th>${esc(nShort)} goal</th>` : ''}</tr>
 ${goaled.map(closerRow).join('\n')}
 <tr class="tot"><td>Team</td><td class="num"><b>${K(teamCash)}</b> <span class="of">/ ${K(final ? teamGoal : teamExpected)}</span></td><td>${pct(teamExpected ? teamCash / teamExpected : null)}</td><td class="num"><b>${teamCloses}</b> <span class="of">/ ${teamClosesTarget}</span></td><td></td><td class="num">${sum(goaled, (r) => r.m.live.value)}</td><td class="num">${K(sum(goaled, (r) => r.m.avgRevenue.rev) / (teamCloses || 1))}</td><td></td><td></td>${final ? `<td class="num">${K(sum(goaled, (r) => closerTargets(nf, r.m.closer.key)?.cash))}</td>` : ''}</tr>
 </table>
@@ -191,7 +191,7 @@ ${noGoal.map(noGoalRow).join('\n')}
 
 ${final ? nextHtml : ''}
 
-<div class="foot">Same numbers as the closer cards: cash from the 2M tracker read API (pulled ${esc(tr.data_pulled_at?.slice(0, 16).replace('T', ' '))} UTC, all checks ${tr.all_checks_pass ? 'pass' : 'FAILED'}); goals and weekly split from Sheila's closer-facing targets ${sameGoals ? ` (${esc(monthKey)} goals = ${esc(nk)} goals)` : ''}, not the tracker's management targets. Closes = Close 1 from the Sales Tracker; closes target = goal ÷ $17,500. Live calls = showed, EOD Tracker with Sales Tracker fills. Slots = Messi's next-7-days post + Calendly booked calls (booked + open), as on the cards' Weekly Scorecard: a finished week is the average of that week's daily posts${data.messi_slots_from ? ` (from ${esc(data.messi_slots_from)})` : ''}${final ? '; month = average of all the month\'s posts' : `; next 7 days = the ${esc(postDay)} post`}.</div>
+<div class="foot">Same numbers as the closer cards: cash from the 2M tracker read API (pulled ${esc(tr.data_pulled_at?.slice(0, 16).replace('T', ' '))} UTC, all checks ${tr.all_checks_pass ? 'pass' : 'FAILED'}); goals and weekly split from Sheila's closer-facing targets ${sameGoals ? ` (${esc(monthKey)} goals = ${esc(nk)} goals)` : ''}, not the tracker's management targets. Closes = Close 1 from the Sales Tracker; closes target = goal ÷ $17,500. Live calls = showed, EOD Tracker with Sales Tracker fills; target 15 a week, 12 in the month's last week, spread over the days to date. Slots = Messi's next-7-days post + Calendly booked calls (booked + open), as on the cards' Weekly Scorecard: a finished week is the average of that week's daily posts${data.messi_slots_from ? ` (from ${esc(data.messi_slots_from)})` : ''}${final ? '; month = average of all the month\'s posts' : `; next 7 days = the ${esc(postDay)} post`}.</div>
 </div></body></html>`;
 
 fs.mkdirSync(outDir, { recursive: true });

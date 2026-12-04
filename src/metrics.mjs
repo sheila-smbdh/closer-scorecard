@@ -4,7 +4,21 @@
 export const TARGETS = {
   slotsPerWeek: 35,        // capacity over the next 7 days: open discovery start times + booked client calls
   avgRevenueFloor: 17500,  // MTD revenue generated / closes
+  livePerWeek: 15,         // live calls per week (Sheila, Dec 4, 2026)
+  livePerWeekLast: 12,     // the month's last Weekly Scorecard week: 80% of 15, closers focus on closing
 };
+
+// Live calls target month to date through `day` (Sheila, Dec 4, 2026): 15 a week, 12 in the month's last
+// week (the Weekly Scorecard's last row), each spread evenly over its days (15/7 a day, 12/7 in the last
+// week), so a short first week or final stretch gets its share. Rounded to a whole call.
+export function liveTarget(monthKey, day) {
+  const [y, mo] = monthKey.split('-').map(Number);
+  const weeks = monthWeeks(y, mo - 1, daysIn(monthKey));
+  const lastStart = weeks.at(-1).start;
+  let t = 0;
+  for (let d = 1; d <= day; d++) t += (d >= lastStart ? TARGETS.livePerWeekLast : TARGETS.livePerWeek) / 7;
+  return Math.round(t);
+}
 
 import { targetsFor, closerTargets, checkTargets, dailyCurve, paceStatus, nextMonthKey, monthWeeks, daysIn } from './targets.mjs';
 
@@ -59,7 +73,8 @@ export function closerMetrics(data, closer, edition) {
   const mtdBS = bookedShowed(data, k, monthStart, ed.through_key);
   const source = wk.hasEod ? 'eod' : 'sales_tracker';
 
-  // Live calls: showed, month to date (EOD + Sales Tracker fills). Scored against the team median in withTeam().
+  // Live calls: showed, month to date (EOD + Sales Tracker fills), against liveTarget (set below, once the
+  // window's month is known)
   const live = { value: mtdBS.showed, mtdBooked: mtdBS.booked, week: wk.showed, booked: wk.booked, source, status: 'track' };
 
   // Slots = discovery capacity: open start times (Messi's next-7-days count) + discovery calls already
@@ -153,6 +168,12 @@ export function closerMetrics(data, closer, edition) {
   // Closes this month (Close 1); a trimmed window counts the per-day closes up to its last day
   const closes = { actual: ed.tracker_key ? closesTo(data, k, monthStart, ed.through_key) : mtd[CLOSES] };
 
+  // Live calls target to date at the window's last day (the same day as goal to date), everyone with a card
+  if (monthKey) {
+    live.target = liveTarget(monthKey, Number(ed.through_key.slice(3)));
+    live.status = status(live.value, live.target);
+  }
+
   const wkAct = act[monday ? 'wk' : 'tw'];
   const salesTrackerWeek = { booked: wkAct[CALLS], showed: wkAct[LIVE] };
   // This past week (or this week so far on Wednesday), for the line under each month-to-date tile
@@ -195,7 +216,7 @@ export function trackerFor(data, ed) {
 // Last month's day that matches `day` this month, scaled for month length (the tracker's same-day MoM)
 const normalizedPriorDay = (day, dim, pdim) => Math.min(pdim, Math.max(1, Math.round((day * pdim) / dim)));
 
-// Team medians over fully ramped closers; live calls are scored against the median (no fixed target)
+// Team medians over fully ramped closers (for the management view; live calls have their own target, liveTarget)
 export function withTeam(metrics) {
   const ramped = metrics.filter((m) => !m.newHire);
   const team = {
@@ -209,8 +230,6 @@ export function withTeam(metrics) {
   };
   for (const m of metrics) {
     m.team = team;
-    m.live.target = m.newHire ? null : team.live;
-    m.live.status = status(m.live.value, m.live.target);
   }
   return team;
 }

@@ -164,7 +164,7 @@ ${ch ? `<div class="pt-chart">${chart(ch, c.monthTarget, c.value ?? 0, month.lab
       sub: sm.booked != null ? `${sm.booked} booked · ${sm.open} open` : sm.value == null ? 'Not a Calendly host yet' : `${sm.open} open`,
       target: `Target ${SLOTS_TARGET}`, barHtml: bar(sm.value, SLOTS_TARGET) }),
     tile({ label: 'Live calls', value: lv.value, statusKey: lv.status,
-      target: lv.target == null ? 'No target yet' : `Target ${Math.round(lv.target)}`, barHtml: bar(lv.value, lv.target) }),
+      target: lv.target == null ? 'No target yet' : `Target to date ${lv.target}`, barHtml: bar(lv.value, lv.target) }),
     tile({ label: 'Average revenue', value: ar.value == null ? '–' : fmtMoney(ar.value), statusKey: ar.status,
       target: 'Target $17,500', barHtml: bar(ar.value, ar.target) }),
     // Pacing: cash collected month to date vs where the 2M tracker's curve says it should be today

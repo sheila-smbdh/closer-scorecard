@@ -65,7 +65,7 @@ Everything about closes is anchored on the month's closes target = month cash ta
 | Pace / Pacing tile | Cash collected MTD vs goal to date = month goal × the closer-facing curve at the last day of the window (each week's share spread evenly over its days). Badge, with the tracker's bands: Ahead of pace (≥ +5%), On pace (≥ −3%), Slightly behind (≥ −10%), Behind pace. Chart: `daily_cumulative_cash` this month and last month (`/api/read/closers`, `?month=<prior>`) | Closer-facing month goal (`data/targets/<YYYY-MM>.json`) | Actual cash: tracker read API (`TRACKER_READ_TOKEN`) via `npm run tracker -- <through>`; goals: the targets file, whose cash goals are synced from the tracker's `month_target` (`src/sync-targets.mjs`, from Dec 4, 2026) |
 | Closes | Close 1 month to date vs month target ÷ $17,500 | Closes target | Sales Tracker `Inputs` |
 | Average weekly slots | Every Messi post this month (6am ET; 8am before late Oct 2026) (his count starts Oct 9): open discovery start times over the next 7 days + client calls already booked in those 7 days (as Calendly stood at the post), averaged. Shown as booked · open (open = total − booked, so the parts add up to the total) | 35 (booked + open) | Messi in #sales-reports (`messi_slots`) + Calendly (`slots_booked`, via `node src/booked-slots.mjs <snapshot> <calendly-events.json>`) |
-| Live calls | Calls that showed, month to date (EOD reports; Sales Tracker for any day without one) | Team median of fully ramped closers, until a real target is set | EOD Tracker + Sales Tracker `Inputs` |
+| Live calls | Calls that showed, month to date (EOD reports; Sales Tracker for any day without one) | Target to date: 15 live calls a week, 12 in the month's last week (the Weekly Scorecard's last row; 80% of 15, closers focus on closing), each week spread evenly over its days, summed to the card's last day and rounded (Sheila, Dec 4, 2026; Dec 2026: 13 through Dec 6, 28 through Dec 13, 43, 58, 65 for the month). Applies to every closer with a card, new hires included | EOD Tracker + Sales Tracker `Inputs` |
 | Average revenue | Revenue generated ÷ closes (Close 1), month to date | $17,500 (pass/fail) | `Inputs` |
 | Weekly Scorecard | Cash target: month target × the goal curve at the week's end, minus cash banked before the week (so a finished week is hit only if the closer is back on the pace line, and the first unfinished week carries any deficit); weeks after that get their plain slice of the curve. Closes: the same with the closes target (curve × closes target, rounded). Slots: 35. Actuals: cash from `daily_cash`, closes from `daily_closes`, slots = average of that week's Messi posts; next 7 days = the edition-day post | – | Closer-facing targets file; Sales Tracker `Inputs` column J (Close 1) per day (`daily_closes`) |
 
@@ -82,7 +82,7 @@ Revenue generated is contract value booked at close; cash collected is money act
 ## Open items before launch
 
 1. Turn the routine on in November.
-2. A real live-calls target (the team median stands in).
+2. ~~A real live-calls target~~ Done Dec 4, 2026: 15 a week, 12 in the last week (see Metrics).
 3. Revisit the month targets (closes targets are derived from them).
 4. Direct Calendly slot count to cross-check Messi (the discovery event is a round-robin, so per-closer slots come from each host's availability).
 
