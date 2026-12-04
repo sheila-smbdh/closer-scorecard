@@ -6,6 +6,7 @@ Month-to-date scorecard image for each closer.
 
 - **1st of the month, 6:20am ET**: the whole previous month, every closer's card in a thread under one "<Month> closer scorecards are in @Jay" message in #sales-reports, for Jay's 1:1s. On a Monday or Wednesday 1st only this goes out (no DMs).
 - **Monday 6:20am ET**: month to date through Sunday, by DM (first DMs Mon Nov 9, 2026).
+- **Monday and Wednesday, after the DMs** (from Dec 7, 2026): one message from Sheila in #sales-reports tagging Jay, "All closer scorecards were sent today ...", with every card sent in its thread so leadership sees them. If the run fails, instead one message from Jay in #sales-reports: "@Sheila Today's scorecard run failed." (details go to Sheila by DM).
 - **Wednesday 6:20am ET**: month to date through Tuesday, by DM.
 
 **Management view** (Jay and Sheila only): every closer's numbers on one page, team totals and next month's plan, from the same metrics as the cards. Slots mirror the cards' Weekly Scorecard rows: the last finished week's daily average and the next 7 days from the edition-day post (on the 1st: last week and the month average). Command: `node src/management.mjs data/scorecard-<date>.json out monthly` → `out/monthly-management.png`. Every Monday and Wednesday run that DMs closers also posts `out/<edition>-management.png` to #sales-leadership.

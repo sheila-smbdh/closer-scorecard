@@ -49,7 +49,8 @@ Build: `npm run monday` / `npm run wednesday` (Playwright from the global instal
 ## Open items
 
 1. Turn the routine on before Nov 1 (paused; Sheila decides). Nov 1: thread post to Jay; first closer DMs Mon Nov 9.
-2. Each month: Sheila sends closer-facing goals and the week-by-week split; save as `data/targets/<YYYY-MM>.json` before the 1st.
+2. Each month: goals, Closer pace (weekly split) and closes targets come from the 2M tracker, synced into `data/targets/<YYYY-MM>.json` every run (`src/sync-targets.mjs`, from Dec 4, 2026). Sheila sets them in the tracker; nobody types them in here.
 3. Tyler: no EOD reports yet and "not a discovery host" per Messi, so their slot tiles stay empty until they host.
 4. (Closed: Julien left the company on Nov 9, 2026.)
-5. Nov 1, 2026 delivery goes into Sheila's thread in D0BNJ9DNKNE (ts 1793394580.080129), not a new #sales-reports message; from Dec 1 the #sales-reports message + thread.
+5. Monday and Wednesday (Sheila, Dec 4, 2026): after all DMs go out, Sheila's Slack posts "All closer scorecards were sent today ... @Jay" in #sales-reports with every card sent in its thread; a failed run instead gets "@Sheila Today's scorecard run failed." from Jay's Slack in #sales-reports (details by DM). See `docs/ROUTINE.md` step 8.
+6. Nov 1, 2026 delivery goes into Sheila's thread in D0BNJ9DNKNE (ts 1793394580.080129), not a new #sales-reports message; from Dec 1 the #sales-reports message + thread.
