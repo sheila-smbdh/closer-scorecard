@@ -1,0 +1,1862 @@
+{
+ "_note": "Monday edition run Mon 2026-12-07 (month to date through Sun Dec 6; December weeks end on Sunday, so nothing is cut). Activity arrays are [booked calls, live calls, offers, closes, revenue generated, cash collected]. Live calls, booked calls, closes and revenue from Call Reviewer (eod.closer_day_final); cash from the 2M tracker. Slots: open counts from Messi #sales-reports posts; booked from Calendly.",
+ "month": {
+  "label": "December",
+  "prev_label": "November",
+  "business_days": 23,
+  "business_days_elapsed_mon": 4,
+  "days_mon": 6
+ },
+ "editions": {
+  "monday": {
+   "date": "Monday, Dec 7",
+   "week_label": "Mon Nov 30 to Sun Dec 6",
+   "week_days": [
+    "11-30",
+    "12-01",
+    "12-02",
+    "12-03",
+    "12-04",
+    "12-05",
+    "12-06"
+   ],
+   "workdays_elapsed": 4,
+   "through": "Dec 6",
+   "through_key": "12-06",
+   "slots_post_day": "12-07"
+  }
+ },
+ "closers": [
+  {
+   "key": "Owen",
+   "name": "Owen Henderson",
+   "short": "Owen",
+   "slack": "U08PHDM1HFE",
+   "new_hire": false
+  },
+  {
+   "key": "Adam",
+   "name": "Adam Larkins",
+   "short": "Adam",
+   "slack": "U09PVSS26GM",
+   "new_hire": false
+  },
+  {
+   "key": "JZ",
+   "name": "Jordan Zadrozny",
+   "short": "JZ",
+   "slack": "U06TMEKK9E1",
+   "new_hire": false
+  },
+  {
+   "key": "VeJohn",
+   "name": "VeJohn C Heinemann",
+   "short": "VeJohn",
+   "slack": "U09TW8ZC6HF",
+   "new_hire": false
+  },
+  {
+   "key": "Nick",
+   "name": "Nick Vaughan",
+   "short": "Nick",
+   "slack": "U0AUK90SG3A",
+   "new_hire": false
+  },
+  {
+   "key": "Omar",
+   "name": "Omar Kaddoura",
+   "short": "Omar",
+   "slack": "U08U0S37C0P",
+   "new_hire": false
+  },
+  {
+   "key": "Harry",
+   "name": "Harry Whyte",
+   "short": "Harry",
+   "slack": "U0BA8C73GK1",
+   "new_hire": false
+  },
+  {
+   "key": "Solomon",
+   "name": "Solomon House",
+   "short": "Solomon",
+   "slack": "U0BMBFU1UHH",
+   "new_hire": false
+  },
+  {
+   "key": "Kevin",
+   "name": "Kevin Manuel",
+   "short": "Kevin",
+   "slack": "U0BK51SUY8Z",
+   "new_hire": false
+  },
+  {
+   "key": "Tyler",
+   "name": "Tyler Johnson",
+   "short": "Tyler",
+   "slack": "U0C4MFY6EBC",
+   "new_hire": true
+  },
+  {
+   "key": "Yobani",
+   "name": "Yobani Mendoza",
+   "short": "Yobani",
+   "slack": "U0ARSKKNE1J",
+   "new_hire": false
+  },
+  {
+   "key": "Quinn",
+   "name": "Quinn Donelan",
+   "short": "Quinn",
+   "slack": "U0AR7J4RX9D",
+   "new_hire": false
+  }
+ ],
+ "activity": {
+  "Owen": {
+   "mtd": [
+    24,
+    14,
+    4,
+    1,
+    17500,
+    17500
+   ],
+   "wk": [
+    28,
+    17,
+    4,
+    4,
+    73500,
+    73500
+   ]
+  },
+  "Adam": {
+   "mtd": [
+    6,
+    5,
+    6,
+    3,
+    41250,
+    36250
+   ],
+   "wk": [
+    7,
+    6,
+    6,
+    8,
+    106750,
+    94250
+   ]
+  },
+  "JZ": {
+   "mtd": [
+    23,
+    15,
+    3,
+    0,
+    0,
+    0
+   ],
+   "wk": [
+    25,
+    15,
+    3,
+    1,
+    17500,
+    17500
+   ]
+  },
+  "VeJohn": {
+   "mtd": [
+    12,
+    9,
+    6,
+    1,
+    15000,
+    15000
+   ],
+   "wk": [
+    12,
+    9,
+    6,
+    5,
+    75000,
+    75000
+   ]
+  },
+  "Nick": {
+   "mtd": [
+    21,
+    14,
+    10,
+    4,
+    72000,
+    72000
+   ],
+   "wk": [
+    23,
+    15,
+    11,
+    11,
+    181500,
+    180500
+   ]
+  },
+  "Omar": {
+   "mtd": [
+    16,
+    11,
+    8,
+    0,
+    0,
+    0
+   ],
+   "wk": [
+    19,
+    13,
+    8,
+    3,
+    51500,
+    51500
+   ]
+  },
+  "Harry": {
+   "mtd": [
+    20,
+    13,
+    4,
+    1,
+    20000,
+    20000
+   ],
+   "wk": [
+    24,
+    15,
+    4,
+    8,
+    134000,
+    134000
+   ]
+  },
+  "Solomon": {
+   "mtd": [
+    13,
+    7,
+    4,
+    2,
+    35000,
+    35000
+   ],
+   "wk": [
+    13,
+    7,
+    4,
+    5,
+    85500,
+    85500
+   ]
+  },
+  "Kevin": {
+   "mtd": [
+    10,
+    5,
+    5,
+    2,
+    34000,
+    34000
+   ],
+   "wk": [
+    12,
+    6,
+    5,
+    7,
+    116000,
+    116000
+   ]
+  },
+  "Tyler": {
+   "mtd": [
+    14,
+    14,
+    7,
+    0,
+    0,
+    0
+   ],
+   "wk": [
+    14,
+    14,
+    7,
+    3,
+    47000,
+    47000
+   ]
+  },
+  "Yobani": {
+   "mtd": [
+    10,
+    10,
+    7,
+    0,
+    0,
+    0
+   ],
+   "wk": [
+    11,
+    10,
+    7,
+    1,
+    16000,
+    16000
+   ]
+  },
+  "Quinn": {
+   "mtd": [
+    9,
+    8,
+    2,
+    0,
+    0,
+    0
+   ],
+   "wk": [
+    9,
+    8,
+    2,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "slots": {
+  "monday": {
+   "Owen": 22,
+   "Adam": 15,
+   "JZ": 31,
+   "VeJohn": 9,
+   "Nick": 28,
+   "Omar": 25,
+   "Harry": 27,
+   "Solomon": 38,
+   "Kevin": 24,
+   "Tyler": 45,
+   "Yobani": 15,
+   "Quinn": 29
+  }
+ },
+ "_messi_note": "Messi's daily CLOSER CALENDAR post in #sales-reports (open discovery start times, next 7 days; the OPEN column), keyed by post date. Posted about 7:31am ET. No CLOSER CALENDAR post on Nov 30, Dec 1 or Dec 2, so December starts with the Dec 3 post. Julien (left) is not on the roster.",
+ "messi_post_hour_et": 6,
+ "messi_slots": {
+  "12-03": {
+   "Owen": 31,
+   "Adam": 6,
+   "JZ": 31,
+   "VeJohn": 20,
+   "Nick": 24,
+   "Omar": 24,
+   "Harry": 19,
+   "Solomon": 45,
+   "Kevin": 25,
+   "Tyler": 37,
+   "Yobani": 27,
+   "Quinn": 51
+  },
+  "12-04": {
+   "Owen": 29,
+   "Adam": 9,
+   "JZ": 33,
+   "VeJohn": 18,
+   "Nick": 28,
+   "Omar": 29,
+   "Harry": 27,
+   "Solomon": 39,
+   "Kevin": 26,
+   "Tyler": 30,
+   "Yobani": 27,
+   "Quinn": 50
+  },
+  "12-05": {
+   "Owen": 21,
+   "Adam": 15,
+   "JZ": 33,
+   "VeJohn": 14,
+   "Nick": 35,
+   "Omar": 32,
+   "Harry": 31,
+   "Solomon": 43,
+   "Kevin": 32,
+   "Tyler": 33,
+   "Yobani": 20,
+   "Quinn": 45
+  },
+  "12-06": {
+   "Owen": 23,
+   "Adam": 15,
+   "JZ": 35,
+   "VeJohn": 12,
+   "Nick": 35,
+   "Omar": 30,
+   "Harry": 33,
+   "Solomon": 41,
+   "Kevin": 27,
+   "Tyler": 38,
+   "Yobani": 18,
+   "Quinn": 33
+  },
+  "12-07": {
+   "Owen": 22,
+   "Adam": 15,
+   "JZ": 31,
+   "VeJohn": 9,
+   "Nick": 28,
+   "Omar": 25,
+   "Harry": 27,
+   "Solomon": 38,
+   "Kevin": 24,
+   "Tyler": 45,
+   "Yobani": 15,
+   "Quinn": 29
+  }
+ },
+ "eod_inferred": {},
+ "daily_eod": {
+  "Owen": {
+   "11-30": [
+    4,
+    3,
+    1,
+    0,
+    0
+   ],
+   "12-01": [
+    5,
+    4,
+    0,
+    1,
+    0
+   ],
+   "12-02": [
+    5,
+    1,
+    3,
+    0,
+    1
+   ],
+   "12-03": [
+    5,
+    5,
+    0,
+    0,
+    0
+   ],
+   "12-04": [
+    5,
+    3,
+    1,
+    1,
+    0
+   ],
+   "12-05": [
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "12-06": [
+    2,
+    0,
+    2,
+    0,
+    0
+   ]
+  },
+  "Adam": {
+   "11-30": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "12-01": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "12-02": [
+    3,
+    3,
+    0,
+    0,
+    0
+   ],
+   "12-03": [
+    3,
+    2,
+    0,
+    0,
+    1
+   ]
+  },
+  "JZ": {
+   "11-30": [
+    2,
+    0,
+    2,
+    0,
+    0
+   ],
+   "12-01": [
+    5,
+    2,
+    2,
+    1,
+    0
+   ],
+   "12-02": [
+    3,
+    1,
+    2,
+    0,
+    0
+   ],
+   "12-03": [
+    6,
+    5,
+    0,
+    1,
+    0
+   ],
+   "12-04": [
+    4,
+    4,
+    0,
+    0,
+    0
+   ],
+   "12-05": [
+    4,
+    3,
+    0,
+    1,
+    0
+   ],
+   "12-06": [
+    1,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  "VeJohn": {
+   "11-30": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "12-01": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "12-02": [
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "12-03": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "12-04": [
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "12-05": [
+    2,
+    2,
+    0,
+    0,
+    0
+   ],
+   "12-06": [
+    3,
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  "Nick": {
+   "11-30": [
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "12-01": [
+    6,
+    3,
+    3,
+    0,
+    0
+   ],
+   "12-02": [
+    5,
+    2,
+    2,
+    1,
+    0
+   ],
+   "12-03": [
+    6,
+    5,
+    1,
+    0,
+    0
+   ],
+   "12-04": [
+    4,
+    4,
+    0,
+    0,
+    0
+   ],
+   "12-06": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "Omar": {
+   "11-30": [
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "12-01": [
+    5,
+    3,
+    1,
+    1,
+    0
+   ],
+   "12-02": [
+    2,
+    2,
+    0,
+    0,
+    0
+   ],
+   "12-03": [
+    6,
+    4,
+    1,
+    0,
+    1
+   ],
+   "12-04": [
+    3,
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  "Harry": {
+   "11-30": [
+    4,
+    2,
+    2,
+    0,
+    0
+   ],
+   "12-01": [
+    5,
+    3,
+    2,
+    0,
+    0
+   ],
+   "12-02": [
+    3,
+    2,
+    0,
+    0,
+    1
+   ],
+   "12-03": [
+    4,
+    3,
+    0,
+    1,
+    0
+   ],
+   "12-04": [
+    6,
+    4,
+    2,
+    0,
+    0
+   ],
+   "12-05": [
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "Solomon": {
+   "11-30": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "12-01": [
+    3,
+    0,
+    1,
+    1,
+    1
+   ],
+   "12-02": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "12-03": [
+    2,
+    1,
+    0,
+    1,
+    0
+   ],
+   "12-04": [
+    7,
+    5,
+    0,
+    0,
+    2
+   ],
+   "12-05": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "Kevin": {
+   "11-30": [
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "12-01": [
+    4,
+    2,
+    2,
+    0,
+    0
+   ],
+   "12-02": [
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   "12-03": [
+    3,
+    3,
+    0,
+    0,
+    0
+   ],
+   "12-04": [
+    2,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "Tyler": {
+   "11-30": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "12-02": [
+    3,
+    3,
+    0,
+    0,
+    0
+   ],
+   "12-03": [
+    4,
+    4,
+    0,
+    0,
+    0
+   ],
+   "12-04": [
+    5,
+    5,
+    0,
+    0,
+    0
+   ],
+   "12-05": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "12-06": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "Yobani": {
+   "11-30": [
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   "12-01": [
+    2,
+    2,
+    0,
+    0,
+    0
+   ],
+   "12-02": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "12-03": [
+    2,
+    2,
+    0,
+    0,
+    0
+   ],
+   "12-04": [
+    5,
+    5,
+    0,
+    0,
+    0
+   ],
+   "12-05": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "Quinn": {
+   "11-30": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "12-01": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "12-02": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "12-03": [
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "12-04": [
+    2,
+    2,
+    0,
+    0,
+    0
+   ],
+   "12-05": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "12-06": [
+    2,
+    2,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "daily_st": {},
+ "daily_closes": {
+  "Owen": {
+   "12-01": 1
+  },
+  "Adam": {
+   "12-01": 2,
+   "12-02": 1
+  },
+  "JZ": {},
+  "VeJohn": {
+   "12-02": 1
+  },
+  "Nick": {
+   "12-02": 1,
+   "12-03": 1,
+   "12-04": 1,
+   "12-06": 1
+  },
+  "Omar": {},
+  "Harry": {
+   "12-02": 1
+  },
+  "Solomon": {
+   "12-01": 2
+  },
+  "Kevin": {
+   "12-01": 1,
+   "12-02": 1
+  },
+  "Tyler": {},
+  "Yobani": {},
+  "Quinn": {}
+ },
+ "daily_rev": {
+  "Owen": {
+   "12-01": 17500
+  },
+  "Adam": {
+   "12-01": 23750,
+   "12-02": 17500
+  },
+  "JZ": {},
+  "VeJohn": {
+   "12-02": 15000
+  },
+  "Nick": {
+   "12-02": 18000,
+   "12-03": 16000,
+   "12-04": 18000,
+   "12-06": 20000
+  },
+  "Omar": {},
+  "Harry": {
+   "12-02": 20000
+  },
+  "Solomon": {
+   "12-01": 35000
+  },
+  "Kevin": {
+   "12-01": 16000,
+   "12-02": 18000
+  },
+  "Tyler": {},
+  "Yobani": {},
+  "Quinn": {}
+ },
+ "eod_source": {
+  "from": "Call Reviewer Supabase (rcpzrxuhzacakrlglxuv), eod.closer_day_final",
+  "edition": "monday",
+  "rows": 79,
+  "through_key": "12-06",
+  "recount_pending": [],
+  "unmatched_closers": [
+   "David Martin",
+   "Oliver English"
+  ]
+ },
+ "trackers": {
+  "12-06": {
+   "through": "2026-12-06",
+   "generated_at": "2026-12-07T11:22:23.639Z",
+   "data_pulled_at": "2026-12-07T10:34:39.404Z",
+   "all_checks_pass": false,
+   "failed_checks": [
+    "closer_targets_add_up_to_goal: active closer targets sum to $3,500,000; the month goal is $3,000,000"
+   ],
+   "targets_note": "Targets are the ones the dashboard shows right now.",
+   "days_in_month": 31,
+   "prior_month": "2026-11",
+   "prior_days_in_month": 30,
+   "unmatched": [],
+   "closers": {
+    "Owen": {
+     "tracker_name": "Owen",
+     "rep_id": "owen",
+     "month_target": 425600,
+     "target_source": "hand_set",
+     "cash": 17500,
+     "expected_cash": 40069,
+     "pct_of_pace": 0.4367,
+     "status": "behind",
+     "through_date": "2026-12-06",
+     "cash_mtd": 17500,
+     "daily_cash": [
+      17500,
+      17500,
+      17500,
+      17500,
+      17500,
+      17500
+     ],
+     "prior_daily_cash": [
+      0,
+      0,
+      0,
+      20000,
+      40000,
+      40000,
+      40000,
+      40000,
+      40000,
+      40000,
+      40000,
+      40000,
+      59000,
+      59000,
+      59000,
+      59000,
+      59000,
+      79000,
+      79000,
+      79000,
+      79000,
+      99000,
+      99000,
+      109000,
+      109000,
+      109000,
+      109000,
+      109000,
+      162500,
+      218500
+     ]
+    },
+    "Adam": {
+     "tracker_name": "Adam L",
+     "rep_id": "adam-l",
+     "month_target": 308000,
+     "target_source": "hand_set",
+     "cash": 41250,
+     "expected_cash": 28997,
+     "pct_of_pace": 1.4226,
+     "status": "ahead",
+     "through_date": "2026-12-06",
+     "cash_mtd": 41250,
+     "daily_cash": [
+      23750,
+      41250,
+      41250,
+      41250,
+      41250,
+      41250
+     ],
+     "prior_daily_cash": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20000,
+      20000,
+      20000,
+      20000,
+      20000,
+      20000,
+      20000,
+      20000,
+      38000,
+      38000,
+      56000,
+      87500,
+      87500,
+      145500
+     ]
+    },
+    "JZ": {
+     "tracker_name": "Jay Z",
+     "rep_id": "jay-z",
+     "month_target": 352800,
+     "target_source": "hand_set",
+     "cash": 0,
+     "expected_cash": 33215,
+     "pct_of_pace": 0,
+     "status": "behind",
+     "through_date": "2026-12-06",
+     "cash_mtd": 0,
+     "daily_cash": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "prior_daily_cash": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      26000,
+      41000,
+      41000,
+      48500,
+      65500,
+      65500,
+      65500,
+      65500,
+      65500,
+      65500,
+      65500,
+      65500,
+      65500,
+      65500,
+      70500,
+      70500,
+      70500,
+      70500,
+      88500,
+      103500,
+      121500,
+      121500,
+      121500,
+      121500,
+      163500
+     ]
+    },
+    "VeJohn": {
+     "tracker_name": "VeJohn",
+     "rep_id": "vejohn",
+     "month_target": 313600,
+     "target_source": "hand_set",
+     "cash": 15000,
+     "expected_cash": 29524,
+     "pct_of_pace": 0.5081,
+     "status": "behind",
+     "through_date": "2026-12-06",
+     "cash_mtd": 15000,
+     "daily_cash": [
+      0,
+      15000,
+      15000,
+      15000,
+      15000,
+      15000
+     ],
+     "prior_daily_cash": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20000,
+      20000,
+      20000,
+      20000,
+      37500,
+      37500,
+      37500,
+      37500,
+      37500,
+      37500,
+      37500,
+      37500,
+      55500,
+      55500,
+      55500,
+      73500,
+      91000,
+      151000
+     ]
+    },
+    "Nick": {
+     "tracker_name": "Nick",
+     "rep_id": "nick",
+     "month_target": 319200,
+     "target_source": "hand_set",
+     "cash": 52000,
+     "expected_cash": 30052,
+     "pct_of_pace": 1.7304,
+     "status": "ahead",
+     "through_date": "2026-12-06",
+     "cash_mtd": 80000,
+     "daily_cash": [
+      0,
+      18000,
+      34000,
+      52000,
+      52000,
+      52000
+     ],
+     "prior_daily_cash": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      17500,
+      17500,
+      17500,
+      17500,
+      17500,
+      17500,
+      17500,
+      19500,
+      19500,
+      51500,
+      168000
+     ]
+    },
+    "Omar": {
+     "tracker_name": "Omar",
+     "rep_id": "omar",
+     "month_target": 319200,
+     "target_source": "hand_set",
+     "cash": 0,
+     "expected_cash": 30052,
+     "pct_of_pace": 0,
+     "status": "behind",
+     "through_date": "2026-12-06",
+     "cash_mtd": 0,
+     "daily_cash": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "prior_daily_cash": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      37000,
+      37000,
+      37000,
+      37000,
+      55000,
+      55000,
+      55000,
+      70000,
+      88000,
+      88000,
+      88000,
+      140000,
+      140000,
+      191500
+     ]
+    },
+    "Harry": {
+     "tracker_name": "Harry",
+     "rep_id": "harry",
+     "month_target": 336000,
+     "target_source": "hand_set",
+     "cash": 20000,
+     "expected_cash": 31633,
+     "pct_of_pace": 0.6322,
+     "status": "behind",
+     "through_date": "2026-12-06",
+     "cash_mtd": 20000,
+     "daily_cash": [
+      0,
+      20000,
+      20000,
+      20000,
+      20000,
+      20000
+     ],
+     "prior_daily_cash": [
+      0,
+      20000,
+      20000,
+      20000,
+      39000,
+      39000,
+      39000,
+      39000,
+      39000,
+      57000,
+      76000,
+      76000,
+      76000,
+      76000,
+      76000,
+      76000,
+      76000,
+      76000,
+      76000,
+      96000,
+      96000,
+      96000,
+      111000,
+      128000,
+      128000,
+      128000,
+      146000,
+      166000,
+      199000,
+      279500
+     ]
+    },
+    "Solomon": {
+     "tracker_name": "Solomon",
+     "rep_id": "solomon",
+     "month_target": 240800,
+     "target_source": "hand_set",
+     "cash": 35000,
+     "expected_cash": 22670,
+     "pct_of_pace": 1.5439,
+     "status": "ahead",
+     "through_date": "2026-12-06",
+     "cash_mtd": 35000,
+     "daily_cash": [
+      35000,
+      35000,
+      35000,
+      35000,
+      35000,
+      35000
+     ],
+     "prior_daily_cash": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      17500,
+      17500,
+      17500,
+      17500,
+      17500,
+      17500,
+      17500,
+      17500,
+      17500,
+      17500,
+      17500,
+      35000,
+      35000,
+      35000,
+      52500,
+      52500,
+      70000,
+      70000,
+      105500,
+      105500,
+      105500,
+      156000
+     ]
+    },
+    "Kevin": {
+     "tracker_name": "Kevin",
+     "rep_id": "kevin",
+     "month_target": 240800,
+     "target_source": "hand_set",
+     "cash": 34000,
+     "expected_cash": 22670,
+     "pct_of_pace": 1.4997,
+     "status": "ahead",
+     "through_date": "2026-12-06",
+     "cash_mtd": 34000,
+     "daily_cash": [
+      16000,
+      34000,
+      34000,
+      34000,
+      34000,
+      34000
+     ],
+     "prior_daily_cash": [
+      0,
+      0,
+      0,
+      0,
+      17500,
+      17500,
+      17500,
+      17500,
+      17500,
+      17500,
+      17500,
+      17500,
+      34500,
+      34500,
+      34500,
+      34500,
+      34500,
+      34500,
+      34500,
+      34500,
+      50500,
+      50500,
+      50500,
+      50500,
+      50500,
+      50500,
+      50500,
+      50500,
+      50500,
+      132500
+     ]
+    },
+    "Tyler": {
+     "tracker_name": "Tyler",
+     "rep_id": "tyler",
+     "month_target": 224000,
+     "target_source": "hand_set",
+     "cash": 0,
+     "expected_cash": 21089,
+     "pct_of_pace": 0,
+     "status": "behind",
+     "through_date": "2026-12-06",
+     "cash_mtd": 0,
+     "daily_cash": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "prior_daily_cash": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      18000,
+      36000,
+      36000,
+      36000,
+      36000,
+      36000,
+      36000,
+      36000,
+      36000,
+      36000,
+      36000,
+      36000,
+      36000,
+      36000,
+      51000,
+      51000,
+      60000,
+      60000,
+      107000
+     ]
+    },
+    "Yobani": {
+     "tracker_name": "Yobani",
+     "rep_id": "yobani",
+     "month_target": 168000,
+     "target_source": "hand_set",
+     "cash": 0,
+     "expected_cash": 15817,
+     "pct_of_pace": 0,
+     "status": "behind",
+     "through_date": "2026-12-06",
+     "cash_mtd": 0,
+     "daily_cash": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "prior_daily_cash": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20000,
+      20000,
+      20000,
+      20000,
+      20000,
+      20000,
+      38000,
+      56000,
+      56000,
+      56000,
+      56000,
+      56000,
+      72000
+     ]
+    },
+    "Quinn": {
+     "tracker_name": "Quinn",
+     "rep_id": "quinn",
+     "month_target": 168000,
+     "target_source": "hand_set",
+     "cash": 0,
+     "expected_cash": 15817,
+     "pct_of_pace": 0,
+     "status": "behind",
+     "through_date": "2026-12-06",
+     "cash_mtd": 0,
+     "daily_cash": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "prior_daily_cash": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      15000,
+      15000,
+      15000,
+      15000,
+      15000,
+      15000,
+      15000,
+      15000
+     ]
+    }
+   }
+  }
+ },
+ "closer_targets": {
+  "2026-12": {
+   "month": "2026-12",
+   "_note": "Cash goals: from Dec 4, 2026 each closer's goal is the one published in the 2M pace tracker (Sheila, Dec 4; approved by Jay), synced by src/sync-targets.mjs: $3.416M across the 12 carded closers (Owen 425.6K, JZ 352.8K, Harry 336K, Omar 319.2K, VeJohn 313.6K, Adam 308K, Nick 319.2K, Kevin 240.8K, Solomon 240.8K, Tyler 224K, Yobani 168K, Quinn 168K), replacing Sheila's Nov 27 to Dec 3 numbers ($3.05M); first card with them is Monday Dec 7. Justin Wood ($84K in the tracker) is a new closer: no cards in December, cards from January 2027. Oliver English left the company (Sheila, Dec 2): no cards. Weekly split: from Dec 4, 2026 the tracker's Closer pace (Sheila, Dec 4; the stretch line set with the tracker's Closer pace slider, 5 points for December), synced by src/sync-targets.mjs from the Call Reviewer Supabase view closer_goal_curve_daily: `daily` is its cumulative share by day, `weeks` that curve read off at the card's Sunday-ending weeks (Dec 1-6, 7-13, 14-20, 21-27, 28-31). It replaces Sheila's hand-given split (Dec 1-12 25%, 13-19 16.3%, 20-26 18.1%, 27-31 40.5%, converted to 12.5 / 14.8 / 16.6 / 23.6 / 32.4%).",
+   "weeks": [
+    0.1092,
+    0.1338,
+    0.1351,
+    0.1727,
+    0.4492
+   ],
+   "closers": {
+    "Owen": {
+     "cash": 425600,
+     "closes": 25
+    },
+    "Adam": {
+     "cash": 308000,
+     "closes": 18
+    },
+    "JZ": {
+     "cash": 352800,
+     "closes": 21
+    },
+    "VeJohn": {
+     "cash": 313600,
+     "closes": 18
+    },
+    "Nick": {
+     "cash": 319200,
+     "closes": 19
+    },
+    "Omar": {
+     "cash": 319200,
+     "closes": 19
+    },
+    "Harry": {
+     "cash": 336000,
+     "closes": 20
+    },
+    "Solomon": {
+     "cash": 240800,
+     "closes": 14
+    },
+    "Kevin": {
+     "cash": 240800,
+     "closes": 14
+    },
+    "Tyler": {
+     "cash": 224000,
+     "closes": 13
+    },
+    "Yobani": {
+     "cash": 168000,
+     "closes": 10
+    },
+    "Quinn": {
+     "cash": 168000,
+     "closes": 10
+    }
+   },
+   "cash_source": {
+    "from": "2M pace tracker /api/read/closers month_target",
+    "month": "2026-12",
+    "data_pulled_at": "2026-12-04T15:32:20.980Z",
+    "synced_at": "2026-12-04T15:51:19.353Z"
+   },
+   "daily": [
+    0.017734,
+    0.038736,
+    0.056157,
+    0.077048,
+    0.091831,
+    0.109208,
+    0.126543,
+    0.144156,
+    0.168049,
+    0.186727,
+    0.208418,
+    0.220494,
+    0.24302,
+    0.268616,
+    0.286234,
+    0.30762,
+    0.324398,
+    0.349094,
+    0.362546,
+    0.378153,
+    0.394789,
+    0.419422,
+    0.43779,
+    0.451195,
+    0.473168,
+    0.533283,
+    0.550874,
+    0.588448,
+    0.657502,
+    0.767664,
+    1
+   ],
+   "weeks_source": {
+    "from": "2M pace tracker Closer pace (Call Reviewer Supabase closer_goal_curve_daily.closer_cum_share)",
+    "month": "2026-12",
+    "closer_shift_pts": 5,
+    "latest_row_update": "2026-12-04 03:39:26.239503+00",
+    "synced_at": "2026-12-04T15:51:19.352Z"
+   },
+   "closes_source": {
+    "from": "2M pace tracker closes_goal (Call Reviewer Supabase closer_plan): month goal ÷ avg cash per close, rounded up",
+    "month": "2026-12",
+    "avg_cash_per_close": 17430,
+    "synced_at": "2026-12-04T15:51:19.353Z"
+   }
+  }
+ },
+ "slots_booked": {
+  "12-03": {
+   "Owen": 16,
+   "Adam": 3,
+   "JZ": 13,
+   "VeJohn": 3,
+   "Nick": 12,
+   "Omar": 9,
+   "Harry": 17,
+   "Solomon": 5,
+   "Kevin": 3,
+   "Tyler": 7,
+   "Yobani": 5,
+   "Quinn": 7
+  },
+  "12-04": {
+   "Owen": 12,
+   "Adam": 0,
+   "JZ": 8,
+   "VeJohn": 4,
+   "Nick": 5,
+   "Omar": 5,
+   "Harry": 11,
+   "Solomon": 6,
+   "Kevin": 2,
+   "Tyler": 7,
+   "Yobani": 4,
+   "Quinn": 11
+  },
+  "12-05": {
+   "Owen": 14,
+   "Adam": 1,
+   "JZ": 9,
+   "VeJohn": 6,
+   "Nick": 1,
+   "Omar": 3,
+   "Harry": 7,
+   "Solomon": 3,
+   "Kevin": 0,
+   "Tyler": 4,
+   "Yobani": 5,
+   "Quinn": 9
+  },
+  "12-06": {
+   "Owen": 13,
+   "Adam": 1,
+   "JZ": 6,
+   "VeJohn": 8,
+   "Nick": 1,
+   "Omar": 5,
+   "Harry": 6,
+   "Solomon": 4,
+   "Kevin": 4,
+   "Tyler": 7,
+   "Yobani": 6,
+   "Quinn": 15
+  },
+  "12-07": {
+   "Owen": 18,
+   "Adam": 1,
+   "JZ": 6,
+   "VeJohn": 8,
+   "Nick": 5,
+   "Omar": 7,
+   "Harry": 9,
+   "Solomon": 7,
+   "Kevin": 8,
+   "Tyler": 10,
+   "Yobani": 9,
+   "Quinn": 15
+  }
+ },
+ "_slots_booked_note": "Client calls already booked over the next 7 days at each Messi post (6am ET), per closer, from Calendly (pulled 2026-12-07T11:35:00Z). Open slots + booked = capacity, scored against the 35 target."
+}
