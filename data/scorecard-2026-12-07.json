@@ -331,7 +331,20 @@
   }
  },
  "slots": {
-  "monday": {}
+  "monday": {
+   "Owen": 22,
+   "Adam": 15,
+   "JZ": 31,
+   "VeJohn": 9,
+   "Nick": 28,
+   "Omar": 25,
+   "Harry": 27,
+   "Solomon": 38,
+   "Kevin": 24,
+   "Tyler": 45,
+   "Yobani": 15,
+   "Quinn": 29
+  }
  },
  "_messi_note": "Messi's daily CLOSER CALENDAR post in #sales-reports (open discovery start times, next 7 days; the OPEN column), keyed by post date. Posted about 7:31am ET. No CLOSER CALENDAR post on Nov 30, Dec 1 or Dec 2, so December starts with the Dec 3 post. Julien (left) is not on the roster.",
  "messi_post_hour_et": 6,
@@ -391,6 +404,20 @@
    "Tyler": 38,
    "Yobani": 18,
    "Quinn": 33
+  },
+  "12-07": {
+   "Owen": 22,
+   "Adam": 15,
+   "JZ": 31,
+   "VeJohn": 9,
+   "Nick": 28,
+   "Omar": 25,
+   "Harry": 27,
+   "Solomon": 38,
+   "Kevin": 24,
+   "Tyler": 45,
+   "Yobani": 15,
+   "Quinn": 29
   }
  },
  "eod_inferred": {},
@@ -1814,6 +1841,20 @@
    "Kevin": 4,
    "Tyler": 7,
    "Yobani": 6,
+   "Quinn": 15
+  },
+  "12-07": {
+   "Owen": 18,
+   "Adam": 1,
+   "JZ": 6,
+   "VeJohn": 8,
+   "Nick": 5,
+   "Omar": 7,
+   "Harry": 9,
+   "Solomon": 7,
+   "Kevin": 8,
+   "Tyler": 10,
+   "Yobani": 9,
    "Quinn": 15
   }
  },
