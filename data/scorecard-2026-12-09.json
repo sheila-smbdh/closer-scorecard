@@ -137,7 +137,7 @@
     23,
     6,
     5,
-    17500,
+    88500,
     81000
    ],
    "tw": [
@@ -145,7 +145,7 @@
     9,
     2,
     4,
-    0,
+    71000,
     63500
    ]
   },
@@ -1283,7 +1283,8 @@
  },
  "daily_rev": {
   "Owen": {
-   "12-01": 17500
+   "12-01": 17500,
+   "12-07": 71000
   },
   "Adam": {
    "12-01": 23750,
@@ -2742,7 +2743,7 @@
     "synced_at": "2026-12-04T15:51:19.352Z"
    },
    "closes_source": {
-    "from": "2M pace tracker closes_goal (Call Reviewer Supabase closer_plan): month goal ÷ avg cash per close, rounded up",
+    "from": "2M pace tracker closes_goal (Call Reviewer Supabase closer_plan): month goal \u00f7 avg cash per close, rounded up",
     "month": "2026-12",
     "avg_cash_per_close": 17430,
     "synced_at": "2026-12-04T15:51:19.353Z"
@@ -2849,5 +2850,11 @@
    "Quinn": 27
   }
  },
- "_slots_booked_note": "Client calls already booked over the next 7 days at each Messi post (6am ET), per closer, from Calendly (pulled 2026-12-09T11:30:00Z). Open slots + booked = capacity, scored against the 35 target."
+ "_slots_booked_note": "Client calls already booked over the next 7 days at each Messi post (6am ET), per closer, from Calendly (pulled 2026-12-09T11:30:00Z). Open slots + booked = capacity, scored against the 35 target.",
+ "revenue_overrides": {
+  "Owen": {
+   "12-07": 71000,
+   "why": "Call Reviewer eod.closer_day_final had 4 closes with closed_value_cents null on 2026-12-07. Sheila gave Owen's December revenue as $88,500 month to date (avg $17,700 over 5 closes) from the Sales Tracker on Dec 9, 2026; Dec 7 = 88,500 - 17,500 (Dec 1)."
+  }
+ }
 }
