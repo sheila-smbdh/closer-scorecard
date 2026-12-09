@@ -61,8 +61,8 @@
  "cash_source": {
   "from": "2M pace tracker /api/read/closers month_target",
   "month": "2026-12",
-  "data_pulled_at": "2026-12-04T15:32:20.980Z",
-  "synced_at": "2026-12-04T15:51:19.353Z"
+  "data_pulled_at": "2026-12-09T10:32:17.824Z",
+  "synced_at": "2026-12-09T11:20:56.715Z"
  },
  "daily": [
   0.017734,
@@ -102,12 +102,12 @@
   "month": "2026-12",
   "closer_shift_pts": 5,
   "latest_row_update": "2026-12-04 03:39:26.239503+00",
-  "synced_at": "2026-12-04T15:51:19.352Z"
+  "synced_at": "2026-12-09T11:20:56.713Z"
  },
  "closes_source": {
   "from": "2M pace tracker closes_goal (Call Reviewer Supabase closer_plan): month goal ÷ avg cash per close, rounded up",
   "month": "2026-12",
   "avg_cash_per_close": 17430,
-  "synced_at": "2026-12-04T15:51:19.353Z"
+  "synced_at": "2026-12-09T11:20:56.715Z"
  }
 }
