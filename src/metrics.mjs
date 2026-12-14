@@ -132,6 +132,18 @@ export function closerMetrics(data, closer, edition) {
   const tp = tr?.closers?.[k] ?? null;
   const monthKey = tr?.through?.slice(0, 7);
   const tf = monthKey ? targetsFor(data, monthKey) : null;
+
+  // From Dec 14, 2026 (Sheila) average revenue is the Sales Tracker's: revenue generated / Close 1 for the
+  // month, from the sheet's Sales Person tab (src/st-revenue.mjs), the number the team sees. Call Reviewer's
+  // closed value lagged the sheet. A snapshot without st_revenue for the card's month keeps the Call Reviewer
+  // number above (flagged).
+  const stRev = data.st_revenue;
+  if (stRev && (!monthKey || stRev.month === monthKey)) {
+    const s = stRev.closers?.[k];
+    Object.assign(avgRevenue, { value: s?.closes ? s.rev / s.closes : null, rev: s?.rev ?? 0, closes: s?.closes ?? 0,
+      uncut: false, source: 'sales_tracker', crRev: rev, crCloses: revCloses });
+    avgRevenue.status = avgRevenue.value == null ? 'track' : avgRevenue.value >= TARGETS.avgRevenueFloor ? 'hit' : 'missed';
+  } else avgRevenue.source = 'call_reviewer';
   const ct = closerTargets(tf, k);
   const usable = ct && !checkTargets(tf, monthKey).length;
   const curve = usable ? dailyCurve(tf, monthKey) : null;
@@ -262,11 +274,22 @@ export function runFlags(data, metrics, edition) {
     if (inferred.length) flags.push(`${k}: EOD "showed" left blank on ${inferred.join(', ')}; filled in as booked minus no-shows, cancels and reschedules.`);
     if (m.slots.value != null && m.slots.booked == null) flags.push(`${k}: no Calendly booked-call count for ${ed.slots_post_day}; slots show open start times only.`);
     if (card?.tracker_key && m.cash.source !== 'tracker' && m.cash.value) flags.push(`${k}: not in the 2M tracker, so cash ($${m.cash.value.toLocaleString('en-US')}) is Call Reviewer's (eod.closer_day_final cash) through ${ed.through_key} and could not be cut at ${card.through_key}.`);
+    const ar = m.avgRevenue;
+    if (ar.source === 'sales_tracker' && (ar.closes !== ar.crCloses || ar.rev !== ar.crRev)) {
+      flags.push(`${k}: average revenue from the Sales Tracker, ${ar.closes} closes / $${ar.rev.toLocaleString('en-US')} revenue generated; Call Reviewer has ${ar.crCloses} / ${ar.crRev == null ? 'no number' : '$' + ar.crRev.toLocaleString('en-US')}.`);
+    }
     if (m.avgRevenue.uncut) flags.push(`${k}: closed on a day after ${card.through_key} and the snapshot has no daily_rev, so average revenue is left blank.`);
     if (!card?.tracker_key && m.cash.source === 'tracker' && m.cash.salesTrackerCash !== m.cash.value) {
       flags.push(`${k}: cash through ${ed.through} is $${m.cash.value?.toLocaleString('en-US')} in the tracker, $${m.cash.salesTrackerCash?.toLocaleString('en-US')} in Call Reviewer.`);
     }
     if (!m.cash.monthTarget && !m.newHire) flags.push(`${k}: no closer target for ${m.cash.targetsMonth ?? 'this month'} in data/targets; card shows no goal.`);
+  }
+  const stMonth = trackerFor(data, ed)?.through?.slice(0, 7);
+  if (!data.st_revenue) flags.push('Average revenue is from Call Reviewer: no Sales Tracker pull in the snapshot (run src/st-revenue.mjs).');
+  else {
+    if (stMonth && data.st_revenue.month !== stMonth) flags.push(`Sales Tracker pull is for ${data.st_revenue.month}, the cards cover ${stMonth}: average revenue is from Call Reviewer.`);
+    if (data.st_revenue.missing?.length) flags.push(`No Sales Tracker row this month (average revenue blank): ${data.st_revenue.missing.join(', ')}.`);
+    if (data.st_revenue.unmatched?.length) flags.push(`Sales Tracker rows matching no roster closer (left out): ${data.st_revenue.unmatched.join(', ')}.`);
   }
   if (!data.eod_source) flags.push('Live calls, closes and revenue are not from Call Reviewer (no eod_source in the snapshot): run src/eod-supabase.mjs before sending.');
   else {
