@@ -332,18 +332,18 @@
  },
  "slots": {
   "monday": {
-   "Owen": 22,
-   "Adam": 15,
-   "JZ": 31,
-   "VeJohn": 9,
-   "Nick": 28,
-   "Omar": 25,
-   "Harry": 27,
-   "Solomon": 38,
-   "Kevin": 24,
-   "Tyler": 45,
-   "Yobani": 15,
-   "Quinn": 29
+   "Owen": 28,
+   "Adam": 32,
+   "JZ": 28,
+   "VeJohn": 14,
+   "Nick": 31,
+   "Omar": 29,
+   "Harry": 29,
+   "Solomon": 45,
+   "Kevin": 21,
+   "Tyler": 47,
+   "Yobani": 18,
+   "Quinn": 33
   }
  },
  "_messi_note": "Messi's daily CLOSER CALENDAR post in #sales-reports (open discovery start times, next 7 days; the OPEN column), keyed by post date. Posted about 7:31am ET. No CLOSER CALENDAR post on Nov 30, Dec 1 or Dec 2, so December starts with the Dec 3 post. Julien (left) is not on the roster.",
@@ -501,6 +501,20 @@
    "Kevin": 21,
    "Tyler": 43,
    "Yobani": 17,
+   "Quinn": 33
+  },
+  "12-14": {
+   "Owen": 28,
+   "Adam": 32,
+   "JZ": 28,
+   "VeJohn": 14,
+   "Nick": 31,
+   "Omar": 29,
+   "Harry": 29,
+   "Solomon": 45,
+   "Kevin": 21,
+   "Tyler": 47,
+   "Yobani": 18,
    "Quinn": 33
   }
  },
@@ -2989,7 +3003,7 @@
     "synced_at": "2026-12-04T15:51:19.352Z"
    },
    "closes_source": {
-    "from": "2M pace tracker closes_goal (Call Reviewer Supabase closer_plan): month goal \u00f7 avg cash per close, rounded up",
+    "from": "2M pace tracker closes_goal (Call Reviewer Supabase closer_plan): month goal ÷ avg cash per close, rounded up",
     "month": "2026-12",
     "avg_cash_per_close": 17430,
     "synced_at": "2026-12-04T15:51:19.353Z"
@@ -3066,7 +3080,105 @@
    "Tyler": 10,
    "Yobani": 9,
    "Quinn": 15
+  },
+  "12-08": {
+   "Owen": 14,
+   "Adam": 1,
+   "JZ": 8,
+   "VeJohn": 4,
+   "Nick": 15,
+   "Omar": 6,
+   "Harry": 13,
+   "Solomon": 5,
+   "Kevin": 6,
+   "Tyler": 7,
+   "Yobani": 14,
+   "Quinn": 32
+  },
+  "12-09": {
+   "Owen": 9,
+   "Adam": 6,
+   "JZ": 8,
+   "VeJohn": 3,
+   "Nick": 12,
+   "Omar": 9,
+   "Harry": 13,
+   "Solomon": 5,
+   "Kevin": 6,
+   "Tyler": 10,
+   "Yobani": 10,
+   "Quinn": 27
+  },
+  "12-10": {
+   "Owen": 6,
+   "Adam": 9,
+   "JZ": 5,
+   "VeJohn": 4,
+   "Nick": 8,
+   "Omar": 7,
+   "Harry": 12,
+   "Solomon": 6,
+   "Kevin": 7,
+   "Tyler": 12,
+   "Yobani": 18,
+   "Quinn": 23
+  },
+  "12-11": {
+   "Owen": 5,
+   "Adam": 11,
+   "JZ": 1,
+   "VeJohn": 4,
+   "Nick": 5,
+   "Omar": 4,
+   "Harry": 9,
+   "Solomon": 7,
+   "Kevin": 5,
+   "Tyler": 10,
+   "Yobani": 15,
+   "Quinn": 14
+  },
+  "12-12": {
+   "Owen": 11,
+   "Adam": 9,
+   "JZ": 6,
+   "VeJohn": 6,
+   "Nick": 3,
+   "Omar": 5,
+   "Harry": 7,
+   "Solomon": 1,
+   "Kevin": 2,
+   "Tyler": 9,
+   "Yobani": 10,
+   "Quinn": 7
+  },
+  "12-13": {
+   "Owen": 13,
+   "Adam": 9,
+   "JZ": 6,
+   "VeJohn": 5,
+   "Nick": 3,
+   "Omar": 5,
+   "Harry": 8,
+   "Solomon": 1,
+   "Kevin": 3,
+   "Tyler": 8,
+   "Yobani": 10,
+   "Quinn": 8
+  },
+  "12-14": {
+   "Owen": 11,
+   "Adam": 6,
+   "JZ": 7,
+   "VeJohn": 6,
+   "Nick": 4,
+   "Omar": 6,
+   "Harry": 7,
+   "Solomon": 2,
+   "Kevin": 4,
+   "Tyler": 5,
+   "Yobani": 11,
+   "Quinn": 8
   }
  },
- "_slots_booked_note": "Client calls already booked over the next 7 days at each Messi post (6am ET), per closer, from Calendly (pulled 2026-12-07T11:35:00Z). Open slots + booked = capacity, scored against the 35 target."
+ "_slots_booked_note": "Client calls already booked over the next 7 days at each Messi post (6am ET), per closer, from Calendly (pulled 2026-12-14T11:23:01Z). Open slots + booked = capacity, scored against the 35 target."
 }
