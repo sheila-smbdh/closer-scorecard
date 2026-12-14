@@ -132,18 +132,6 @@ export function closerMetrics(data, closer, edition) {
   const tp = tr?.closers?.[k] ?? null;
   const monthKey = tr?.through?.slice(0, 7);
   const tf = monthKey ? targetsFor(data, monthKey) : null;
-
-  // From Dec 14, 2026 (Sheila) average revenue is the Sales Tracker's: revenue generated / Close 1 for the
-  // month, from the sheet's Sales Person tab (src/st-revenue.mjs), the number the team sees. Call Reviewer's
-  // closed value lagged the sheet. A snapshot without st_revenue for the card's month keeps the Call Reviewer
-  // number above (flagged).
-  const stRev = data.st_revenue;
-  if (stRev && (!monthKey || stRev.month === monthKey)) {
-    const s = stRev.closers?.[k];
-    Object.assign(avgRevenue, { value: s?.closes ? s.rev / s.closes : null, rev: s?.rev ?? 0, closes: s?.closes ?? 0,
-      uncut: false, source: 'sales_tracker', crRev: rev, crCloses: revCloses });
-    avgRevenue.status = avgRevenue.value == null ? 'track' : avgRevenue.value >= TARGETS.avgRevenueFloor ? 'hit' : 'missed';
-  } else avgRevenue.source = 'call_reviewer';
   const ct = closerTargets(tf, k);
   const usable = ct && !checkTargets(tf, monthKey).length;
   const curve = usable ? dailyCurve(tf, monthKey) : null;
@@ -257,12 +245,14 @@ export function median(values) {
 export function runFlags(data, metrics, edition) {
   const flags = [];
   const ed = data.editions[edition];
+  // Where closes, revenue and the fallback cash come from: the Sales Tracker from Dec 14, 2026 (src/st-sales.mjs)
+  const salesSrc = data.sales_source ? 'the Sales Tracker' : 'Call Reviewer';
   const card = cardEdition(data, edition);
   if (card?.tracker_key) flags.push(`Cards cover month to date through ${card.through_key} (the end of the last finished week), not ${ed.through_key}: activity on ${nextDay(card.through_key)} to ${ed.through_key} counts toward the next week. Use that date in the DM line.`);
   for (const m of metrics) {
     const k = m.closer.key;
     const st = m.salesTrackerWeek;
-    if (m.live.source === 'none') flags.push(`${k}: no Call Reviewer rows (eod.closer_day_final) this month; live calls, closes and revenue read as zero.`);
+    if (m.live.source === 'none') flags.push(`${k}: no Call Reviewer rows (eod.closer_day_final) this month; live calls read as zero.`);
     if (m.live.source === 'sales_tracker') flags.push(`${k}: no EOD reports at all, booked/showed taken from the Sales Tracker.`);
     else if (m.filled.week.length) flags.push(`${k}: no EOD report for ${m.filled.week.join(', ')}; filled from the Sales Tracker.`);
     if (m.live.source === 'eod' && (st.booked !== m.live.booked || st.showed !== m.live.week)) {
@@ -273,34 +263,33 @@ export function runFlags(data, metrics, edition) {
     const inferred = (data.eod_inferred?.[k] ?? []).filter((d) => d >= ed.week_days[0] && d <= ed.through_key);
     if (inferred.length) flags.push(`${k}: EOD "showed" left blank on ${inferred.join(', ')}; filled in as booked minus no-shows, cancels and reschedules.`);
     if (m.slots.value != null && m.slots.booked == null) flags.push(`${k}: no Calendly booked-call count for ${ed.slots_post_day}; slots show open start times only.`);
-    if (card?.tracker_key && m.cash.source !== 'tracker' && m.cash.value) flags.push(`${k}: not in the 2M tracker, so cash ($${m.cash.value.toLocaleString('en-US')}) is Call Reviewer's (eod.closer_day_final cash) through ${ed.through_key} and could not be cut at ${card.through_key}.`);
-    const ar = m.avgRevenue;
-    if (ar.source === 'sales_tracker' && (ar.closes !== ar.crCloses || ar.rev !== ar.crRev)) {
-      flags.push(`${k}: average revenue from the Sales Tracker, ${ar.closes} closes / $${ar.rev.toLocaleString('en-US')} revenue generated; Call Reviewer has ${ar.crCloses} / ${ar.crRev == null ? 'no number' : '$' + ar.crRev.toLocaleString('en-US')}.`);
+    if (card?.tracker_key && m.cash.source !== 'tracker' && m.cash.value) flags.push(`${k}: not in the 2M tracker, so cash ($${m.cash.value.toLocaleString('en-US')}) is ${salesSrc}'s through ${ed.through_key} and could not be cut at ${card.through_key}.`);
+    const ss = data.sales_source, cr = ss?.call_reviewer?.[k];
+    if (cr) {
+      const a = (data.activity[k] ?? {})[edition === 'wednesday' ? 'mtd2' : 'mtd'] ?? [];
+      if (a[3] !== cr.closes || a[4] !== cr.rev) flags.push(`${k}: Sales Tracker ${a[3]} closes / $${(a[4] ?? 0).toLocaleString('en-US')} revenue generated month to date through ${ed.through_key}; Call Reviewer has ${cr.closes} / $${cr.rev.toLocaleString('en-US')}. The card uses the Sales Tracker.`);
     }
     if (m.avgRevenue.uncut) flags.push(`${k}: closed on a day after ${card.through_key} and the snapshot has no daily_rev, so average revenue is left blank.`);
     if (!card?.tracker_key && m.cash.source === 'tracker' && m.cash.salesTrackerCash !== m.cash.value) {
-      flags.push(`${k}: cash through ${ed.through} is $${m.cash.value?.toLocaleString('en-US')} in the tracker, $${m.cash.salesTrackerCash?.toLocaleString('en-US')} in Call Reviewer.`);
+      flags.push(`${k}: cash through ${ed.through} is $${m.cash.value?.toLocaleString('en-US')} in the tracker, $${m.cash.salesTrackerCash?.toLocaleString('en-US')} in ${salesSrc}.`);
     }
     if (!m.cash.monthTarget && !m.newHire) flags.push(`${k}: no closer target for ${m.cash.targetsMonth ?? 'this month'} in data/targets; card shows no goal.`);
   }
-  const stMonth = trackerFor(data, ed)?.through?.slice(0, 7);
-  if (!data.st_revenue) flags.push('Average revenue is from Call Reviewer: no Sales Tracker pull in the snapshot (run src/st-revenue.mjs).');
+  if (!data.sales_source) flags.push('Closes and revenue are from Call Reviewer: no Sales Tracker pull in the snapshot (docs/ROUTINE.md step 3b, src/st-sales.mjs).');
   else {
-    if (stMonth && data.st_revenue.month !== stMonth) flags.push(`Sales Tracker pull is for ${data.st_revenue.month}, the cards cover ${stMonth}: average revenue is from Call Reviewer.`);
-    if (data.st_revenue.missing?.length) flags.push(`No Sales Tracker row this month (average revenue blank): ${data.st_revenue.missing.join(', ')}.`);
-    if (data.st_revenue.unmatched?.length) flags.push(`Sales Tracker rows matching no roster closer (left out): ${data.st_revenue.unmatched.join(', ')}.`);
+    if (data.sales_source.unmatched?.length) flags.push(`Sales Tracker names matching no roster closer (left out): ${data.sales_source.unmatched.join(', ')}.`);
+    if (data.sales_source.bad_dates?.length) flags.push(`Sales Tracker rows with numbers but no readable date (left out): ${data.sales_source.bad_dates.map((r) => r.join(' ')).join('; ')}.`);
   }
-  if (!data.eod_source) flags.push('Live calls, closes and revenue are not from Call Reviewer (no eod_source in the snapshot): run src/eod-supabase.mjs before sending.');
+  if (!data.eod_source) flags.push('Live calls are not from Call Reviewer (no eod_source in the snapshot): run src/eod-supabase.mjs before sending.');
   else {
     if (data.eod_source.recount_pending?.length) flags.push(`Call Reviewer recount pending (counts may still change): ${data.eod_source.recount_pending.join(', ')}.`);
     if (data.eod_source.unmatched_closers?.length) flags.push(`In Call Reviewer but not on the roster (no card): ${data.eod_source.unmatched_closers.join(', ')}.`);
   }
   const t = trackerFor(data, ed);
-  if (!t) flags.push(`Cash: no tracker pull through ${ed.through}; cash taken from Call Reviewer and the pace chart left out.`);
+  if (!t) flags.push(`Cash: no tracker pull through ${ed.through}; cash taken from ${salesSrc} and the pace chart left out.`);
   else {
     if (t.all_checks_pass === false) flags.push(`Tracker checks failed: ${t.failed_checks.join('; ') || 'see /api/read/closers'}.`);
-    if (t.unmatched?.length) flags.push(`Tracker has no row for ${t.unmatched.join(', ')}; their cash comes from Call Reviewer.`);
+    if (t.unmatched?.length) flags.push(`Tracker has no row for ${t.unmatched.join(', ')}; their cash comes from ${salesSrc}.`);
     const mk = t.through.slice(0, 7);
     for (const problem of checkTargets(targetsFor(data, mk), mk)) flags.push(`Closer targets: ${problem}.`);
     if (edition === 'monthly') for (const problem of checkTargets(targetsFor(data, nextMonthKey(mk)), nextMonthKey(mk))) flags.push(`Next month's plan left off the cards: ${problem}.`);
