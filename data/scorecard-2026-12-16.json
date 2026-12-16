@@ -4122,7 +4122,7 @@
     "synced_at": "2026-12-04T15:51:19.352Z"
    },
    "closes_source": {
-    "from": "2M pace tracker closes_goal (Call Reviewer Supabase closer_plan): month goal \u00f7 avg cash per close, rounded up",
+    "from": "2M pace tracker closes_goal (Call Reviewer Supabase closer_plan): month goal ÷ avg cash per close, rounded up",
     "month": "2026-12",
     "avg_cash_per_close": 17430,
     "synced_at": "2026-12-04T15:51:19.353Z"
@@ -4297,9 +4297,23 @@
    "Tyler": 5,
    "Yobani": 11,
    "Quinn": 8
+  },
+  "12-15": {
+   "Owen": 13,
+   "Adam": 5,
+   "JZ": 5,
+   "VeJohn": 4,
+   "Nick": 5,
+   "Omar": 4,
+   "Harry": 10,
+   "Solomon": 2,
+   "Kevin": 4,
+   "Tyler": 2,
+   "Yobani": 11,
+   "Quinn": 4
   }
  },
- "_slots_booked_note": "Client calls already booked over the next 7 days at each Messi post (6am ET), per closer, from Calendly (pulled 2026-12-14T11:23:01Z). Open slots + booked = capacity, scored against the 35 target.",
+ "_slots_booked_note": "Client calls already booked over the next 7 days at each Messi post (6am ET), per closer, from Calendly (pulled 2026-12-16T11:25:19Z). Open slots + booked = capacity, scored against the 35 target.",
  "sales_source": {
   "from": "Sales Tracker 2026 (1Y7LCecej4lj2XNfVw0b_9L0KAp7Qj8WKeYM711UGsp0), tab Inputs",
   "exported_at": "2026-12-16T11:21:31+00:00",
