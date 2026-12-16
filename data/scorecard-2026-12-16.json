@@ -523,7 +523,20 @@
   }
  },
  "slots": {
-  "wednesday": {}
+  "wednesday": {
+   "Owen": 27,
+   "Adam": 33,
+   "JZ": 25,
+   "VeJohn": 13,
+   "Nick": 23,
+   "Omar": 27,
+   "Harry": 19,
+   "Solomon": 43,
+   "Kevin": 21,
+   "Tyler": 43,
+   "Yobani": 19,
+   "Quinn": 33
+  }
  },
  "_messi_note": "Messi's daily CLOSER CALENDAR post in #sales-reports (open discovery start times, next 7 days; the OPEN column), keyed by post date. Posted about 7:31am ET. No CLOSER CALENDAR post on Nov 30, Dec 1 or Dec 2, so December starts with the Dec 3 post. Julien (left) is not on the roster.",
  "messi_post_hour_et": 6,
@@ -709,6 +722,20 @@
    "Tyler": 53,
    "Yobani": 18,
    "Quinn": 36
+  },
+  "12-16": {
+   "Owen": 27,
+   "Adam": 33,
+   "JZ": 25,
+   "VeJohn": 13,
+   "Nick": 23,
+   "Omar": 27,
+   "Harry": 19,
+   "Solomon": 43,
+   "Kevin": 21,
+   "Tyler": 43,
+   "Yobani": 19,
+   "Quinn": 33
   }
  },
  "eod_inferred": {},
@@ -4311,6 +4338,20 @@
    "Tyler": 2,
    "Yobani": 11,
    "Quinn": 4
+  },
+  "12-16": {
+   "Owen": 16,
+   "Adam": 7,
+   "JZ": 8,
+   "VeJohn": 4,
+   "Nick": 11,
+   "Omar": 5,
+   "Harry": 14,
+   "Solomon": 5,
+   "Kevin": 4,
+   "Tyler": 2,
+   "Yobani": 12,
+   "Quinn": 9
   }
  },
  "_slots_booked_note": "Client calls already booked over the next 7 days at each Messi post (6am ET), per closer, from Calendly (pulled 2026-12-16T11:25:19Z). Open slots + booked = capacity, scored against the 35 target.",
